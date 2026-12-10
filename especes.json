@@ -3,6 +3,7 @@
   "reglesGenerales": {
     "pepins": {
       "tempMinC": -3,
+      "seuilGelC": -3,
       "joursSansGelAvant": 1,
       "pluieMaxMmJour": 2,
       "joursSecsApres": 1,
@@ -11,13 +12,15 @@
     },
     "noyau": {
       "tempMinC": 2,
+      "seuilGelC": 0,
       "joursSansGelAvant": 3,
+      "joursSansGelApres": 3,
       "pluieMaxMmJour": 1,
       "joursSecsApres": 3,
       "ventMaxKmh": 40,
       "tempMaxEteC": 30
     },
-    "decalageRegion": "Les mois sont donnés pour une plaine du centre-ouest (Val de Loire, moins de 200 m). Sud-Ouest et Méditerranée en plaine : 1 à 2 semaines plus tôt. Nord, Nord-Est, Est : 1 à 2 semaines plus tard. Altitude : environ 1 semaine plus tard par tranche de 300 m au-dessus de 200 m. Pour les tailles liées à un stade (récolte, boutons roses), le repère sur l'arbre passe avant le calendrier."
+    "decalageRegion": "Les mois sont donnés pour une plaine du centre-ouest (Val de Loire, moins de 200 m). Sud-Ouest et Méditerranée en plaine : 1 à 2 semaines plus tôt. Nord, Nord-Est, Est : 1 à 2 semaines plus tard. Altitude : l'appli retarde le début des périodes d'environ 1 semaine par tranche de 200 m au-dessus de 300 m (4 semaines au plus). Elle ne repousse jamais la fin des périodes d'été : les pluies d'automne arrivent aussi en montagne, et les arbres à noyau ne se taillent plus après le 15 septembre. L'avance du Sud-Ouest n'est pas calculée : fiez-vous au repère sur l'arbre. Pour les tailles liées à un stade (récolte, boutons roses), le repère sur l'arbre passe avant le calendrier."
   },
   "especes": [
     {
@@ -66,7 +69,8 @@
             "Coupez à la base les gourmands (pousses verticales très vigoureuses, sans fruits).",
             "Enlevez les branches qui se croisent ou qui vont vers le centre, pour faire entrer la lumière.",
             "Gardez les coursonnes (petits rameaux courts qui portent les boutons à fleurs).",
-            "Raccourcissez les longues pousses de l'année à 3 ou 4 bourgeons.",
+            "Laissez entières les pousses faibles (moins de 20 cm) : beaucoup de variétés portent leurs fruits au bout.",
+            "Raccourcissez d'un quart à un tiers seulement le prolongement des charpentières (la pousse au bout de chaque branche principale).",
             "Reculez de temps en temps pour regarder l'ensemble : le centre doit rester dégagé."
           ],
           "erreurs": [
@@ -75,31 +79,53 @@
             "Laisser des chicots (bouts de branche) qui pourrissent.",
             "Tailler du bois gelé : il éclate et cicatrise mal."
           ],
-          "attention": "Ne retirez pas plus d'un quart du volume par an, et posez le sécateur quand le bois est gelé."
+          "attention": "Retirez 10 à 20 % du volume par an, pas plus, et posez le sécateur quand le bois est gelé. Sur un vieil arbre en restauration, cette taille est remplacée par la restauration : ne faites pas les deux le même hiver."
         },
         {
           "id": "ete",
           "nom": "Taille en vert (été)",
           "but": "Calmer les pousses trop vigoureuses et faire entrer le soleil sur les fruits.",
           "pourQui": "adulte",
-          "moisPossibles": [6, 7, 8, 9],
-          "moisIdeaux": [7, 8],
-          "repere": "Les pousses de l'année ont fini de s'allonger et durcissent à la base.",
+          "moisPossibles": [7, 8],
+          "moisIdeaux": [8],
+          "repere": "À partir de la mi-juillet, quand les pousses de l'année ont fini de s'allonger et durcissent à la base. Idéal en août.",
           "meteo": {},
           "etapes": [
             "Travaillez tôt le matin, par temps sec et pas trop chaud.",
             "Arrachez ou coupez à la base les gourmands de l'année.",
             "Raccourcissez les autres pousses de l'année en gardant 3 ou 4 feuilles.",
             "Enlevez les pousses qui partent vers le centre ou vers le bas.",
-            "Éclaircissez les fruits trop serrés : un ou deux par bouquet.",
             "Ne touchez pas aux grosses branches : c'est une taille légère."
           ],
           "erreurs": [
             "Tailler en pleine canicule : fruits et écorce prennent des coups de soleil.",
             "Trop dégarnir : les fruits se retrouvent en plein soleil.",
-            "Tailler trop tôt (juin) : l'arbre relance de nouvelles pousses."
+            "Tailler trop tôt (juin ou début juillet) : l'arbre relance de nouvelles pousses."
           ],
           "attention": "Taille légère seulement (10 à 20 % du feuillage) : elle complète la taille d'hiver mais ne la remplace pas."
+        },
+        {
+          "id": "eclaircissage",
+          "nom": "Éclaircissage des fruits",
+          "but": "Enlever une partie des petits fruits pour avoir de plus grosses pommes et une récolte chaque année.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7],
+          "moisIdeaux": [6],
+          "repere": "Après la chute naturelle de juin, quand les petits fruits ont la taille d'une noisette. À finir vers la mi-juillet.",
+          "meteo": { "joursSansGelAvant": 0, "joursSecsApres": 0 },
+          "etapes": [
+            "Attendez la chute naturelle de juin : l'arbre lâche déjà une partie des petits fruits.",
+            "Dans chaque bouquet, enlevez d'abord les pommes abîmées, tachées ou mal formées.",
+            "Gardez un ou deux fruits par bouquet, les plus beaux (souvent celui du centre chez le pommier).",
+            "Coupez la queue au sécateur ou avec des ciseaux, sans tirer : on abîmerait le bouquet de l'an prochain.",
+            "Sur une branche très chargée, enlevez des bouquets entiers pour laisser environ 15 cm entre deux fruits."
+          ],
+          "erreurs": [
+            "Tout garder : petits fruits, branches cassées, et pas de récolte l'année suivante.",
+            "Éclaircir trop tard (août) : l'arbre a déjà dépensé ses forces.",
+            "Arracher les fruits en tirant : le bouquet est abîmé."
+          ],
+          "attention": "C'est un geste sans coupe de bois : il n'abîme pas l'arbre et se fait même par temps couvert."
         },
         {
           "id": "restauration",
@@ -111,7 +137,7 @@
           "repere": "Arbre sans feuilles, en dehors des périodes de gel.",
           "meteo": { "joursSecsApres": 2 },
           "etapes": [
-            "Prévoyez le travail sur 3 hivers : une partie seulement chaque année.",
+            "Prévoyez le travail sur 3 hivers : une partie seulement chaque année. Cet hiver, cette restauration remplace la taille d'hiver.",
             "Commencez par le bois mort, cassé ou malade.",
             "Enlevez au maximum une ou deux grosses branches mal placées par hiver.",
             "Pour une grosse branche, coupez en 3 fois : une entaille dessous, une coupe un peu plus loin, puis la coupe finale près du bourrelet (renflement à la base de la branche).",
@@ -124,7 +150,7 @@
             "Laisser de longs chicots.",
             "Monter seul sur une échelle avec une scie."
           ],
-          "attention": "Jamais plus d'un quart à un tiers du bois par an. Pour les grosses branches en hauteur, faites appel à un élagueur : la sécurité passe avant tout."
+          "attention": "Jamais plus d'un quart (25 %) du volume par hiver, toutes coupes comprises : cette restauration remplace la taille d'hiver, ne faites pas les deux. Pour les grosses branches en hauteur, faites appel à un élagueur : la sécurité passe avant tout."
         }
       ]
     },
@@ -174,8 +200,9 @@
             "Coupez les gourmands (pousses verticales vigoureuses) à leur base.",
             "Enlevez les branches qui se croisent ou qui vont vers le centre.",
             "Gardez les coursonnes (rameaux courts à boutons ronds) ; sur les vieilles coursonnes très ramifiées, enlevez une partie des boutons.",
-            "Raccourcissez les longues pousses de l'année à 3 ou 4 bourgeons.",
-            "Jetez les branches malades à la poubelle ou brûlez-les là où c'est autorisé (pas au compost)."
+            "Laissez entières les pousses faibles (moins de 20 cm) : beaucoup de variétés portent leurs fruits au bout.",
+            "Raccourcissez d'un quart à un tiers seulement le prolongement des charpentières (la pousse au bout de chaque branche principale).",
+            "Ensachez les branches malades et portez-les en déchetterie (pas au compost). Brûler ses déchets verts est interdit aux particuliers."
           ],
           "erreurs": [
             "Tailler trop fort : beaucoup de bois, peu de poires.",
@@ -183,7 +210,7 @@
             "Tailler du bois gelé.",
             "Garder des outils sales d'un arbre à l'autre."
           ],
-          "attention": "Feu bactérien : si des pousses sont noircies et recourbées en crosse, coupez environ 50 cm sous la partie atteinte et désinfectez les lames après chaque coupe. En cas de doute, demandez conseil à la FREDON de votre région."
+          "attention": "Retirez 10 à 20 % du volume par an, pas plus. Feu bactérien : si des pousses sont noircies et recourbées en crosse, coupez environ 50 cm sous la partie atteinte, désinfectez les lames après chaque coupe, ensachez les branches pour la déchetterie et prévenez la FREDON de votre région."
         },
         {
           "id": "ete",
@@ -199,7 +226,6 @@
             "Désinfectez les lames avant chaque arbre.",
             "Enlevez les gourmands de l'année à leur base.",
             "Raccourcissez les autres pousses de l'année à 3 ou 4 feuilles.",
-            "Éclaircissez les poires trop serrées : une ou deux par bouquet.",
             "Restez léger : pas de grosse coupe en été."
           ],
           "erreurs": [
@@ -208,6 +234,29 @@
             "Mettre les déchets malades au compost."
           ],
           "attention": "Le feu bactérien se propage par temps chaud (plus de 20 °C) et humide : en été, taillez seulement par temps sec, avec des outils désinfectés."
+        },
+        {
+          "id": "eclaircissage",
+          "nom": "Éclaircissage des fruits",
+          "but": "Enlever une partie des petits fruits pour avoir de plus grosses poires et une récolte chaque année.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7],
+          "moisIdeaux": [6],
+          "repere": "Après la chute naturelle de juin, quand les petits fruits ont la taille d'une noisette. À finir vers la mi-juillet.",
+          "meteo": { "joursSansGelAvant": 0, "joursSecsApres": 0 },
+          "etapes": [
+            "Attendez la chute naturelle de juin : l'arbre lâche déjà une partie des petits fruits.",
+            "Dans chaque bouquet, enlevez d'abord les poires abîmées, tachées ou mal formées.",
+            "Gardez une ou deux poires par bouquet, les plus belles.",
+            "Coupez la queue au sécateur ou avec des ciseaux, sans tirer : on abîmerait le bouquet de l'an prochain.",
+            "Sur une branche très chargée, enlevez des bouquets entiers pour laisser environ 15 cm entre deux fruits."
+          ],
+          "erreurs": [
+            "Tout garder : petits fruits, branches cassées, et pas de récolte l'année suivante.",
+            "Éclaircir trop tard (août) : l'arbre a déjà dépensé ses forces.",
+            "Arracher les fruits en tirant : le bouquet est abîmé."
+          ],
+          "attention": "C'est un geste sans coupe de bois : il n'abîme pas l'arbre et se fait même par temps couvert."
         },
         {
           "id": "restauration",
@@ -231,7 +280,7 @@
             "Couper dans le bourrelet ou laisser de longs chicots.",
             "Monter seul sur une échelle avec une scie."
           ],
-          "attention": "Pas plus d'un quart à un tiers du bois par an. Faites appel à un élagueur pour les grosses branches en hauteur."
+          "attention": "Pas plus d'un quart (25 %) du volume par hiver, toutes coupes comprises : cette restauration remplace la taille d'hiver, ne faites pas les deux. Faites appel à un élagueur pour les grosses branches en hauteur."
         }
       ]
     },
@@ -273,7 +322,8 @@
           "pourQui": "adulte",
           "moisPossibles": [6, 7, 8, 9],
           "moisIdeaux": [7, 8],
-          "repere": "Juste après la cueillette des cerises, avant les pluies d'automne.",
+          "finAuPlusTard": "09-15",
+          "repere": "Juste après la cueillette des cerises, avant les pluies d'automne (au plus tard le 15 septembre).",
           "meteo": {},
           "etapes": [
             "Attendez une période de 3 jours secs annoncés.",
@@ -299,7 +349,8 @@
           "pourQui": "vieux",
           "moisPossibles": [7, 8, 9],
           "moisIdeaux": [8],
-          "repere": "Après la récolte, en fin d'été, par temps sec et chaud.",
+          "finAuPlusTard": "09-15",
+          "repere": "Après la récolte, en fin d'été, par temps sec et chaud (au plus tard le 15 septembre).",
           "meteo": {},
           "etapes": [
             "Prévoyez le travail sur 2 ou 3 étés.",
@@ -356,7 +407,8 @@
           "pourQui": "adulte",
           "moisPossibles": [6, 7, 8, 9],
           "moisIdeaux": [7, 8],
-          "repere": "En plein été, de préférence juste après la récolte.",
+          "finAuPlusTard": "09-15",
+          "repere": "Variétés précoces : juste après la récolte. Variétés tardives (prune d'Ente, quetsche), récoltées fin août ou en septembre : taille légère en juillet, avant la récolte.",
           "meteo": {},
           "etapes": [
             "Attendez une période de 3 jours secs annoncés.",
@@ -364,9 +416,11 @@
             "Enlevez le bois mort, cassé ou malade.",
             "Supprimez les gourmands et les branches qui se croisent.",
             "Raccourcissez les branches trop longues ou trop chargées, au-dessus d'une branche plus petite.",
-            "Coupez les rejets (pousses qui sortent du sol au pied de l'arbre)."
+            "Coupez les rejets (pousses qui sortent du sol au pied de l'arbre).",
+            "Variété tardive (prune d'Ente) : après la récolte, enlevez seulement le bois cassé, par temps sec, avant le 15 septembre."
           ],
           "erreurs": [
+            "Attendre la fin de la récolte d'une prune d'Ente pour tailler : on tombe dans les pluies de septembre.",
             "Tailler en hiver : le prunier est très sensible à la maladie du plomb.",
             "Tailler par temps humide.",
             "Laisser des branches surchargées casser et se déchirer."
@@ -469,7 +523,7 @@
             "Travaillez tôt le matin, par temps sec.",
             "Enlevez les pousses mal placées (vers le centre, en double au même endroit).",
             "Supprimez les gourmands (pousses verticales très vigoureuses).",
-            "Éclaircissez les fruits : gardez une pêche tous les 10 à 15 cm de rameau.",
+            "Éclaircissez en deux fois : une pêche tous les 10 cm au stade noisette, puis une tous les 20 à 25 cm au stade noix.",
             "Après la récolte, coupez les rameaux qui ont porté des fruits, au-dessus d'une jeune pousse."
           ],
           "erreurs": [
@@ -496,7 +550,7 @@
           "moisPossibles": [2, 3, 4],
           "moisIdeaux": [3],
           "repere": "Fin de l'hiver, quand les grands froids sont passés et qu'on voit le bois gelé (sec et cassant).",
-          "meteo": { "tempMinC": 0, "joursSansGelAvant": 7, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
+          "meteo": { "tempMinC": -2, "seuilGelC": -4, "joursSansGelAvant": 3, "joursSansGelApres": 3, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
           "etapes": [
             "Mettez des gants et des manches longues : la sève blanche irrite la peau.",
             "Enlevez le bois gelé : coupez jusqu'à retrouver du bois vert sous l'écorce.",
@@ -520,7 +574,7 @@
           "moisPossibles": [2, 3, 4],
           "moisIdeaux": [3],
           "repere": "Fin de l'hiver, avant le départ des feuilles, une fois les grands froids passés.",
-          "meteo": { "tempMinC": 0, "joursSansGelAvant": 7, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
+          "meteo": { "tempMinC": -2, "seuilGelC": -4, "joursSansGelAvant": 3, "joursSansGelApres": 3, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
           "etapes": [
             "Mettez des gants et des manches longues.",
             "Enlevez le bois mort ou gelé, et les branches cassées.",

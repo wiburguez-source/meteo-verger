@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2f5a35">
+<meta name="theme-color" content="#FFF8EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10150F" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Verger">
@@ -12,72 +13,92 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Météo du Verger</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<!-- Polices chargées sans bloquer, comme dans Météo des Coins : la page s'affiche d'abord. -->
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
+<!-- Polices hébergées dans l'appli (licence OFL, fonts/OFL.txt) : rien ne part chez Google, et elles marchent hors réseau. -->
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Couleurs et polices reprises de Météo des Coins (air de famille).
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+/* Direction « Étiquette de pépinière » : papier crème, encre foncée, aplats francs, contours nets, ombres dures.
    Les trois verdicts ont chacun une couleur, une forme d'icône, un mot et un fond différents :
    on doit tout comprendre même sans voir les couleurs (daltonisme, plein soleil). */
 :root{
-  --bg:#eef2ea;--surface:#fff;--sunk:#e2e8dc;--fg:#1c2419;--muted:#5b6656;--line:#cdd6c6;--line-ctrl:#8a957f;
-  --accent:#2f5a35;--accent-fg:#fff;--bark:#8a5a2b;
-  --bon:#1f5f2e;--bon-bg:#dcebd6;--possible:#8a6110;--possible-bg:#fbefd6;--possible-fg:#6a4708;
-  --eviter:#a3245c;--eviter-bg:#f8e1ea;--sur-eviter:#fff;
+  --bg:#FFF8EC;--surface:#fff;--sunk:#F6EDDD;--fg:#1B2418;--muted:#5E5646;--line:#E9DFCC;--line-ctrl:#1B2418;
+  --ink:#1B2418;--bord:#1B2418;--ombre:#1B2418;
+  --accent:#1F6B35;--accent-fg:#fff;--bark:#7A4A26;--soleil:#FFC23D;
+  --bon:#1F6B35;--bon-bg:#D9F0D3;--possible:#7A4E00;--possible-bg:#FFF0C7;--possible-fg:#7A4E00;
+  --eviter:#A8174F;--eviter-bg:#FBE0EA;--sur-eviter:#fff;
+  --p-bon:#1F6B35;--p-bon-fg:#fff;--p-possible:#FFC23D;--p-possible-fg:#1B2418;--p-eviter:#A8174F;--p-eviter-fg:#fff;--p-hors:#EFE3CC;--p-hors-fg:#1B2418;
+  --ciel:#CFE6F5;--ciel-pluie:#C3CDD6;--ciel-gel:#E4EEF6;--sol:#A9D18E;--sol-hiver:#C9C08F;--nuage:#fff;
   --font-display:"Bricolage Grotesque","Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;
   --font-body:"Atkinson Hyperlegible","Segoe UI",Roboto,system-ui,sans-serif;
-  --r:14px;--zoom:1;color-scheme:light;
+  --r:18px;--zoom:1;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
-  --bg:#121611;--surface:#1b2119;--sunk:#242b21;--fg:#e6ebe1;--muted:#9aa592;--line:#333c2f;--line-ctrl:#6f7a68;
-  --accent:#8cc27f;--accent-fg:#10170f;--bark:#d7a670;
-  --bon:#8cc27f;--bon-bg:#22331f;--possible:#e0aa4c;--possible-bg:#3a2f17;--possible-fg:#f1d397;
-  --eviter:#f29ac0;--eviter-bg:#2b1a22;--sur-eviter:#1b2119;color-scheme:dark}}
+  --bg:#10150F;--surface:#1A2118;--sunk:#222B20;--fg:#EEF2E8;--muted:#A9B3A0;--line:#2E382B;--line-ctrl:#A9B3A0;
+  --ink:#0E160D;--bord:#55634F;--ombre:#000;
+  --accent:#8FD07F;--accent-fg:#0E160D;--bark:#B07A4A;
+  --bon:#8FD07F;--bon-bg:#20331C;--possible:#FFC23D;--possible-bg:#3A2F14;--possible-fg:#FFD982;
+  --eviter:#F49AC1;--eviter-bg:#361C28;--sur-eviter:#0E160D;
+  --p-bon:#8FD07F;--p-bon-fg:#0E160D;--p-possible:#FFC23D;--p-possible-fg:#0E160D;--p-eviter:#F49AC1;--p-eviter-fg:#0E160D;--p-hors:#2C3628;--p-hors-fg:#EEF2E8;
+  --ciel:#1D3446;--ciel-pluie:#26313B;--ciel-gel:#28394A;--sol:#3E6B35;--sol-hiver:#4A4A33;--nuage:#C9D3DB;color-scheme:dark}}
 :root[data-theme=dark]{
-  --bg:#121611;--surface:#1b2119;--sunk:#242b21;--fg:#e6ebe1;--muted:#9aa592;--line:#333c2f;--line-ctrl:#6f7a68;
-  --accent:#8cc27f;--accent-fg:#10170f;--bark:#d7a670;
-  --bon:#8cc27f;--bon-bg:#22331f;--possible:#e0aa4c;--possible-bg:#3a2f17;--possible-fg:#f1d397;
-  --eviter:#f29ac0;--eviter-bg:#2b1a22;--sur-eviter:#1b2119;color-scheme:dark}
+  --bg:#10150F;--surface:#1A2118;--sunk:#222B20;--fg:#EEF2E8;--muted:#A9B3A0;--line:#2E382B;--line-ctrl:#A9B3A0;
+  --ink:#0E160D;--bord:#55634F;--ombre:#000;
+  --accent:#8FD07F;--accent-fg:#0E160D;--bark:#B07A4A;
+  --bon:#8FD07F;--bon-bg:#20331C;--possible:#FFC23D;--possible-bg:#3A2F14;--possible-fg:#FFD982;
+  --eviter:#F49AC1;--eviter-bg:#361C28;--sur-eviter:#0E160D;
+  --p-bon:#8FD07F;--p-bon-fg:#0E160D;--p-possible:#FFC23D;--p-possible-fg:#0E160D;--p-eviter:#F49AC1;--p-eviter-fg:#0E160D;--p-hors:#2C3628;--p-hors-fg:#EEF2E8;
+  --ciel:#1D3446;--ciel-pluie:#26313B;--ciel-gel:#28394A;--sol:#3E6B35;--sol-hiver:#4A4A33;--nuage:#C9D3DB;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{font-size:calc(100% * var(--zoom));-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:1.125rem/1.5 var(--font-body);overscroll-behavior:none;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 body.sans-nav{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 24px}
-h1{font:800 1.75rem/1.1 var(--font-display);margin:.2em 0 .25em;text-wrap:balance}
-h2{font:800 1.3rem/1.2 var(--font-display);margin:1.6em 0 .6em}
+h1{font:800 2rem/1.05 var(--font-display);margin:.3em 0 .3em;letter-spacing:-.01em;text-wrap:balance}
+h2{font:800 1.5rem/1.15 var(--font-display);margin:1.5em 0 .55em;letter-spacing:-.005em;text-wrap:balance}
 p{margin:.5em 0}
 .sous,.muted{color:var(--muted)}
-.sous{font-size:1rem;margin:0}
-.petit{font-size:1rem}
-.tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
-.etape{font-size:1rem;color:var(--muted);font-weight:700}
-.pastille{display:inline-flex;align-items:center;gap:6px;font-size:.9375rem;color:var(--muted)}
-.pastille::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pt,var(--bon))}
-.carte{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
-.grand{font:800 1.625rem/1.15 var(--font-display);margin:.15em 0 .3em;display:flex;gap:10px;align-items:flex-start}
+.sous{margin:0}
+.petit{line-height:1.4}
+.num{font-variant-numeric:tabular-nums}
+.tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}
+.etape{font-size:1rem;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.marque{font:800 1.25rem/1 var(--font-display);letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px;margin:0}
+.marque svg{width:30px;height:30px}
+.pastille{display:inline-flex;align-items:center;gap:6px;font-size:1rem;color:var(--muted);font-weight:700}
+.pastille::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--pt,var(--bon));box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--pt,var(--bon))}
+.carte{background:var(--surface);border:2px solid var(--bord);border-radius:var(--r);padding:16px;margin:14px 0}
+.grand{font:800 1.75rem/1.1 var(--font-display);margin:.15em 0 .3em;display:flex;gap:10px;align-items:flex-start}
 .grand .ico{width:32px;height:32px;margin-top:2px}
-.etiquette{font-weight:700;font-size:1rem;color:var(--muted);margin:0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;width:100%;padding:10px 16px;margin:10px 0;
-  border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-fg);
-  font:700 1.125rem var(--font-body);cursor:pointer;text-align:center;text-decoration:none}
-.btn.sec{background:var(--surface);color:var(--fg);border-color:var(--line-ctrl)}
-.btn.danger{background:var(--eviter);border-color:var(--eviter);color:var(--sur-eviter)}
-.btn[aria-disabled=true]{opacity:.5}
+.etiquette{font-weight:700;font-size:1rem;color:var(--muted);margin:0;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;width:100%;padding:10px 16px;margin:12px 0;
+  border-radius:16px;border:2px solid var(--ink);background:var(--accent);color:var(--accent-fg);box-shadow:3px 3px 0 var(--ombre);
+  font:700 1.1875rem var(--font-body);cursor:pointer;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ombre)}
+.btn.sec{background:var(--surface);color:var(--fg);border-color:var(--bord);box-shadow:none}
+.btn.danger{background:var(--eviter);color:var(--sur-eviter)}
+.btn[aria-disabled=true]{opacity:.45;box-shadow:none}
+.btn .ico{width:26px;height:26px}
 .btn .ico path{stroke:var(--accent)}.btn.sec .ico path{stroke:var(--surface)}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deux .btn{margin:0}
-button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.lien{background:none;border:0;padding:0 2px;min-height:48px;color:var(--accent);font:700 1.0625rem var(--font-body);text-decoration:underline;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lien{background:none;border:0;padding:0 2px;min-height:48px;color:var(--accent);font:700 1.125rem var(--font-body);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;cursor:pointer;text-align:left}
+.lien.danger{color:var(--eviter)}
 .retour{display:inline-flex;align-items:center;min-height:48px;padding:0 14px 0 6px;margin-left:-6px;background:none;border:0;color:var(--accent);font:700 1.125rem var(--font-body);cursor:pointer}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input[type=text],input[type=search],input[type=number]{font:inherit;font-size:1.125rem;min-height:56px;width:100%;padding:0 14px;
-  border:2px solid var(--line-ctrl);border-radius:12px;background:var(--surface);color:var(--fg)}
-.liste{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-.liste>li+li{border-top:1px solid var(--line)}
+input[type=text],input[type=search],input[type=number],input[type=password]{font:inherit;font-size:1.125rem;min-height:58px;width:100%;padding:0 14px;
+  border:2px solid var(--bord);border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:inset 2px 2px 0 var(--line)}
+input::placeholder{color:var(--muted);opacity:.85}
+.liste{list-style:none;margin:0;padding:0;border:2px solid var(--bord);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.liste>li+li{border-top:2px solid var(--line)}
 .ligne{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .ligne .corps{flex:1;min-width:0}
 .ligne .titre{font-weight:700}
-.chevron{color:var(--muted);font-size:1.5rem;flex:none}
+.chevron{color:var(--fg);font-size:1.6rem;flex:none;font-weight:700}
 .fruit{width:44px;height:44px;flex:none}
 .verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .ico{width:24px;height:24px;flex:none}
@@ -91,49 +112,147 @@ input[type=text],input[type=search],input[type=number]{font:inherit;font-size:1.
 .j-hors{background:var(--sunk)}
 .jour.loin{border-left-style:dashed}
 .jour .quand{display:block;font-weight:700;min-width:7.5em}
-.jour .detail{margin:6px 0 0;padding-left:1.1em;font-size:1rem}
+.jour .detail{margin:6px 0 0;padding-left:1.1em}
 .jour.meilleur{outline:3px solid var(--bon);outline-offset:-3px}
-.separateur{padding:10px 14px;font-size:1rem;color:var(--muted);background:var(--surface);font-weight:700}
+.separateur{padding:10px 14px;color:var(--muted);background:var(--surface);font-weight:700}
 .legende{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0;font-size:1rem}
-.bandeau{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--possible-bg);color:var(--possible-fg);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.bandeau.ok{background:var(--bon-bg);color:var(--fg)}
+.bandeau{border-radius:14px;border:2px solid var(--possible);padding:12px 14px;margin:12px 0;background:var(--possible-bg);color:var(--possible-fg);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.bandeau.ok{background:var(--bon-bg);color:var(--fg);border-color:var(--bon)}
 .bandeau .lien{color:inherit;min-height:44px}
-.attention{border:2px solid var(--possible);background:var(--possible-bg);color:var(--fg);border-radius:12px;padding:12px 14px;margin:16px 0}
+.attention{border:2px solid var(--bord);background:var(--possible-bg);color:var(--fg);border-radius:14px;padding:12px 14px;margin:16px 0;box-shadow:3px 3px 0 var(--soleil)}
 .attention strong{display:block;margin-bottom:4px}
 .tuiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tuile{border:2px solid var(--line-ctrl);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;overflow:hidden}
-.tuile.choisie{border:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.tuile{border:2px solid var(--bord);border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;overflow:hidden}
+.tuile.choisie{border:3px solid var(--ink);background:var(--bon-bg);box-shadow:3px 3px 0 var(--ombre)}
 .tuile-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:112px;padding:12px 6px;
-  background:none;border:0;color:var(--fg);font:700 1.125rem var(--font-body);cursor:pointer;width:100%}
-.tuile-btn .fruit{width:52px;height:52px}
+  background:none;border:0;color:var(--fg);font:700 1.125rem var(--font-body);cursor:pointer;width:100%;flex:1}
+.tuile-btn .fruit{width:56px;height:56px}
 .coche{position:absolute;top:8px;right:8px;color:var(--accent)}
 .compteur{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 10px}
-.compteur button{width:48px;height:48px;border-radius:12px;border:2px solid var(--line-ctrl);background:var(--surface);color:var(--fg);font:700 1.5rem var(--font-body);cursor:pointer}
-.compteur output{font-weight:700;font-size:1.25rem;min-width:1.5em;text-align:center}
+.compteur button{width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);color:var(--fg);font:700 1.5rem var(--font-body);cursor:pointer}
+.compteur output{font:800 1.5rem var(--font-display);min-width:1.5em;text-align:center}
+.ages{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 8px 10px}
+.ages button{min-height:44px;padding:0;letter-spacing:-.01em;border-radius:10px;border:2px solid var(--bord);background:var(--surface);color:var(--fg);font:700 .9375rem var(--font-body);cursor:pointer}
+.ages button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:root[data-theme=dark] .ages button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ages button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}}
+.pied-collant{position:sticky;bottom:0;margin:18px -16px 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--bord)}
+.pied-collant .btn{margin:0}
 .choix{display:grid;gap:8px}
-.choix button{display:block;width:100%;text-align:left;min-height:56px;padding:10px 14px 10px 46px;position:relative;border-radius:12px;
-  border:2px solid var(--line-ctrl);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.choix button{display:block;width:100%;text-align:left;min-height:56px;padding:10px 14px 10px 46px;position:relative;border-radius:14px;
+  border:2px solid var(--bord);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
 .choix button::before{content:"";position:absolute;left:14px;top:14px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line-ctrl)}
-.choix button[aria-pressed=true]{border:3px solid var(--accent)}
+.choix button[aria-pressed=true]{border:3px solid var(--ink);background:var(--bon-bg);box-shadow:3px 3px 0 var(--ombre)}
 .choix button[aria-pressed=true]::before{border:7px solid var(--accent)}
-.choix b{display:block}.choix span{font-size:1rem;color:var(--muted)}
+.choix b{display:block}.choix span{color:var(--muted)}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1 1 0;min-width:6.5em;min-height:56px;padding:6px 8px;border-radius:12px;border:2px solid var(--line-ctrl);background:var(--surface);color:var(--fg);font:700 1rem var(--font-body);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.seg button{flex:1 1 0;min-width:6.5em;hyphens:auto;min-height:56px;padding:6px 8px;border-radius:14px;border:2px solid var(--bord);background:var(--surface);color:var(--fg);font:700 1.0625rem var(--font-body);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--ink);color:var(--accent-fg);box-shadow:2px 2px 0 var(--ombre)}
 .etapes{padding-left:1.6em}.etapes li{margin:.6em 0;padding-left:.2em}
+.etapes li::marker{font:800 1.125rem var(--font-display);color:var(--accent)}
 .erreurs{list-style:none;padding:0}.erreurs li{display:flex;gap:10px;margin:.6em 0}.erreurs .ico{color:var(--eviter);margin-top:2px}
-.pas-texte{font-size:1.375rem;line-height:1.45;min-height:38vh}
-.pied-pas{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom))}
-.pied-pas .btn{min-height:64px;margin:0}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-#nav button{flex:1;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;
-  border-top:4px solid transparent;color:var(--muted);font:700 .9375rem var(--font-body);cursor:pointer}
-#nav button[aria-current=page]{color:var(--accent);border-top-color:var(--accent)}
-#nav svg{width:26px;height:26px}
+
+/* ---- Aujourd'hui : la plaque du verdict ---- */
+.entete{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plaque{--pf:var(--p-bon-fg);background:var(--p-bon);color:var(--pf);border:2px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ombre);overflow:hidden;margin:12px 0 20px}
+.plaque.p-possible{background:var(--p-possible);--pf:var(--p-possible-fg)}
+.plaque.p-eviter{background:var(--p-eviter);--pf:var(--p-eviter-fg)}
+.plaque.p-hors{background:var(--p-hors);--pf:var(--p-hors-fg)}
+.scene{display:block;width:100%;height:auto;border-bottom:2px solid var(--ink)}
+.plaque-corps{padding:12px 16px 16px;position:relative}
+.tampon{display:inline-block;font:800 3.5rem/.95 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;border:4px solid currentColor;border-radius:14px;
+  padding:.1em .22em .04em;transform:rotate(-3deg);transform-origin:20% 50%;margin:2px 0 8px}
+.tampon.moyen{font-size:2.75rem}.tampon.long{font-size:2.5rem}
+.anim .tampon{animation:tampon .5s cubic-bezier(.2,1.5,.45,1) both}
+@keyframes tampon{0%{transform:scale(1.9) rotate(-14deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-3deg)}}
+.plaque-titre{font:800 1.375rem/1.15 var(--font-display);margin:0}
+.plaque-raison{margin:.35em 0 0}
+.meteo-jour{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:8px 12px;border-radius:14px;border:2px solid var(--ink);background:var(--surface);color:var(--fg)}
+.meteo-jour svg{width:46px;height:46px;flex:none}
+.meteo-jour .temp{font:800 1.875rem/1 var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meteo-jour .ciel{font-weight:700;line-height:1.25}
+.plaque .btn{background:var(--surface);color:var(--fg);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);margin:12px 0 0;min-height:56px}
+/* Ruban de 7 jours */
+.ruban{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 0}
+.ruban button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:92px;padding:8px 0;border:2px solid var(--bord);border-radius:14px;
+  background:var(--sunk);color:var(--fg);font:700 .9375rem var(--font-body);cursor:pointer;transition:transform .12s}
+.ruban .jn{text-transform:uppercase;letter-spacing:.02em}
+.ruban .jd{font:800 1.375rem/1 var(--font-display);font-variant-numeric:tabular-nums}
+.ruban .ico{width:22px;height:22px}
+.ruban .r-bon{background:var(--bon-bg)}.ruban .r-possible{background:var(--possible-bg)}
+.ruban .r-eviter{background-color:var(--eviter-bg);background-image:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--eviter) 18%,transparent) 7px 9px)}
+.ruban .r-bon .ico{color:var(--bon)}.ruban .r-possible .ico{color:var(--possible)}.ruban .r-eviter .ico{color:var(--eviter)}.ruban .r-hors .ico{color:var(--muted)}
+.ruban button[aria-pressed=true]{border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ombre);transform:translate(-1px,-2px)}
+:root[data-theme=dark] .ruban button[aria-pressed=true]{border-color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ruban button[aria-pressed=true]{border-color:var(--fg)}}
+.ruban .etoile{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;background:var(--soleil);color:#1B2418;border:2px solid var(--ink);
+  font-size:.75rem;line-height:18px;text-align:center}
+.jour-detail{border-radius:16px;border:2px solid var(--bord);padding:12px 14px;margin:10px 0 0}
+.jour-detail .quand{display:block;font:800 1.25rem/1.2 var(--font-display);margin-bottom:2px}
+.ruban-legende{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:22px}
+.ruban-legende h2{margin:0}
+.ruban-legende span{color:var(--muted);font-weight:700;font-size:1rem}
+
+/* ---- Mes arbres ---- */
+.groupe{background:var(--surface);border:2px solid var(--bord);border-radius:var(--r);margin:16px 0;overflow:hidden}
+.groupe-tete{display:flex;gap:12px;align-items:center;padding:12px 14px;background:var(--sunk);border-bottom:2px solid var(--bord)}
+.groupe-tete h2{margin:0;font-size:1.5rem}
+.groupe-tete .fruit{width:54px;height:54px}
+.groupe-tete p{margin:0;color:var(--muted);font-weight:700}
+.arbre-l{display:flex;align-items:center;gap:6px;padding-right:12px}
+.arbre-l+.arbre-l{border-top:2px solid var(--line)}
+.arbre-l .ligne{flex:1;min-width:0;padding-right:4px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;border:2px solid var(--ink);padding:0 10px 0 4px;min-height:30px;font-weight:700;font-size:1rem;line-height:1.2;margin-top:4px}
+.badge .ico{width:20px;height:20px}
+.b-bon{background:var(--p-bon);color:var(--p-bon-fg)}.b-possible{background:var(--p-possible);color:var(--p-possible-fg)}
+.b-eviter{background:var(--p-eviter);color:var(--p-eviter-fg)}.b-hors{background:var(--sunk);color:var(--fg);border-color:var(--bord)}
+.b-bon .ico,.b-possible .ico,.b-eviter .ico{color:inherit}
+.b-bon .ico path{stroke:var(--p-bon)}
+.btn-taille{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:0 12px;border-radius:14px;border:2px solid var(--ink);background:var(--accent);color:var(--accent-fg);
+  box-shadow:2px 2px 0 var(--ombre);font:700 1.0625rem var(--font-body);cursor:pointer}
+.btn-taille:active{transform:translate(2px,2px);box-shadow:none}
+.btn-taille .ico path{stroke:var(--accent)}
+.fait-ok{display:inline-flex;align-items:center;gap:6px;color:var(--bon);font-weight:700;margin-top:4px}
+.fait-ok .ico{width:22px;height:22px;color:var(--bon)}
+.fait-ok .ico path{stroke:var(--surface)}
+.feuilles{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.feuilles i{position:absolute;top:-40px;width:22px;height:22px;border-radius:0 80% 0 80%;border:2px solid #1B2418;animation:tombe var(--d,1.6s) cubic-bezier(.4,.1,.7,1) var(--t,0s) forwards}
+@keyframes tombe{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--dx),55vh) rotate(calc(var(--rot) / 2))}100%{transform:translate(calc(var(--dx) * -.5),110vh) rotate(var(--rot))}}
+.coche-pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+
+/* ---- Pas à pas ---- */
+.pas-page{display:flex;flex-direction:column;min-height:calc(100svh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.progres{display:flex;gap:5px;margin:6px 0 12px}.progres i{flex:1;height:8px;border-radius:4px;background:var(--line);border:0}
+.progres i.fait{background:var(--accent)}
+.schema{background:var(--surface);border:2px solid var(--bord);border-radius:var(--r);overflow:hidden;box-shadow:4px 4px 0 var(--ombre)}
+.schema svg{display:block;width:100%;height:auto}
+.pas-texte{font:700 1.625rem/1.32 var(--font-body);margin:20px 0 16px;text-wrap:pretty}
+.pas-page .attention{margin-top:0}
+.pied-pas{display:grid;grid-template-columns:76px 1fr;gap:12px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));margin-top:auto;padding-top:12px}
+.pied-pas .btn{min-height:72px;margin:0;font-size:1.3125rem}
+.pied-pas .btn.sec{font-size:1.75rem}
+.etape-mode~.pied-pas,.pied-pas.deux-b{grid-template-columns:1fr 1fr}
+
+/* ---- Réglages ---- */
+details.avance{border:2px dashed var(--bord);border-radius:var(--r);margin:24px 0 8px;background:var(--surface)}
+details.avance summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-weight:700}
+details.avance summary::-webkit-details-marker{display:none}
+details.avance summary::after{content:"+";font:800 1.6rem var(--font-display)}
+details.avance[open] summary::after{content:"–"}
+details.avance .dedans{padding:0 16px 16px}
+details.avance h2{margin-top:.4em}
+
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--bg);border-top:2px solid var(--bord);padding:4px 6px env(safe-area-inset-bottom)}
+#nav button{flex:1;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;
+  color:var(--muted);font:700 1rem var(--font-body);cursor:pointer}
+#nav svg{width:26px;height:26px;box-sizing:content-box;padding:3px 18px;border-radius:999px;border:2px solid transparent}
+#nav button[aria-current=page]{color:var(--fg)}
+#nav button[aria-current=page] svg{background:var(--soleil);border-color:var(--ink);color:#1B2418}
 body.sans-nav #nav{display:none}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;z-index:20;
-  background:var(--fg);color:var(--bg);border-radius:12px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#toast button{background:none;border:0;color:var(--bg);font:700 1.0625rem var(--font-body);text-decoration:underline;min-height:48px;padding:0 6px;cursor:pointer}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:616px;margin:0 auto;z-index:20;
+  background:var(--fg);color:var(--bg);border-radius:14px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:3px 3px 0 var(--soleil);font-weight:700}
+#toast button{background:none;border:0;color:var(--bg);font:700 1.125rem var(--font-body);text-decoration:underline;min-height:48px;padding:0 6px;cursor:pointer}
 body.sans-nav #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
 [hidden]{display:none!important}
 /* Analyse photo */
@@ -141,29 +260,37 @@ body.sans-nav #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
 .camera video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .calque{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .etiq{position:absolute;left:12px;background:rgba(0,0,0,.72);border-radius:8px;padding:4px 10px;font-size:1rem;font-weight:700}
-.cam-haut{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:rgba(0,0,0,.72);font-size:1.0625rem;line-height:1.35}
-.cam-haut b{color:#cfe3c7}
+.cam-haut{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:rgba(0,0,0,.72);font-size:1.125rem;line-height:1.35}
+.cam-haut b{color:#FFC23D}
 .cam-bas{position:absolute;left:0;right:0;bottom:0;padding:10px 20px calc(14px + env(safe-area-inset-bottom));background:rgba(0,0,0,.78);display:flex;flex-direction:column;align-items:center;gap:8px}
 .cam-boutons{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .cam-lien{background:none;border:0;color:#fff;font:700 1.125rem var(--font-body);min-height:48px;cursor:pointer;text-align:left;display:flex;align-items:center}
 .cam-lien:last-child{justify-content:flex-end}
 .declencheur{width:80px;height:80px;border-radius:50%;border:5px solid #fff;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.declencheur span{display:block;width:60px;height:60px;border-radius:50%;background:#fff}
+.declencheur span{display:block;width:60px;height:60px;border-radius:50%;background:#FFC23D}
 .cam-passer{position:absolute;right:16px;bottom:calc(170px + env(safe-area-inset-bottom));background:rgba(0,0,0,.72);color:#fff;border:0;border-radius:10px;min-height:48px;padding:0 14px;font:700 1rem var(--font-body);cursor:pointer}
-.cam-erreur{position:absolute;left:16px;right:16px;top:30%;background:#1b2119;border-radius:14px;padding:16px}
+.cam-erreur{position:absolute;left:16px;right:16px;top:30%;background:#1A2118;border-radius:14px;padding:16px}
 .niveau{display:flex;align-items:center;gap:8px;font-weight:700}
-.niveau i{width:14px;height:14px;border-radius:50%;background:#e0aa4c}.niveau.ok i{background:#8cc27f}
-.zone-photo{margin:12px -16px 0;overflow:auto;background:var(--sunk)}
+.niveau i{width:14px;height:14px;border-radius:50%;background:#FFC23D}.niveau.ok i{background:#8FD07F}
+.prudence{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:6px 6px 6px 12px;border-radius:14px;border:2px solid var(--bord);background:var(--possible-bg);color:var(--fg);font-weight:700;line-height:1.3}
+.prudence span{flex:1}
+.prudence .lien{min-height:44px;padding:0 8px;color:var(--fg);flex:none}
+.zone-photo{margin:12px -16px 0;overflow:auto;background:var(--sunk);border-top:2px solid var(--bord);border-bottom:2px solid var(--bord)}
 .photo-interne{position:relative;width:calc(min(100%, 58vh / var(--ratio,1)) * var(--zoom,1));margin:0 auto}
 .etape-mode .photo-interne{width:calc(min(100%, 50vh / var(--ratio,1)) * var(--zoom,1))}
 .photo-interne img{display:block;width:100%;height:auto}
 .photo-interne svg{position:absolute;left:0;top:0}
-.attente{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin-top:12px}
+.marque-g{animation:allume .35s ease-out both}
+@keyframes allume{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+.marque-g{transform-box:fill-box;transform-origin:center}
+.doute{animation:doute 1.6s ease-in-out infinite}
+@keyframes doute{50%{opacity:.35}}
+.attente{height:10px;border-radius:5px;border:2px solid var(--bord);background:var(--sunk);overflow:hidden;margin-top:12px}
 .attente i{display:block;height:100%;width:40%;background:var(--accent);animation:attente 1.4s ease-in-out infinite}
 @keyframes attente{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){.attente i{animation:none;width:100%}}
+@media (prefers-reduced-motion:reduce){.attente i{animation:none;width:100%}.anim .tampon,.coche-pop,.marque-g,.doute{animation:none}.feuilles{display:none}.btn,.ruban button{transition:none}}
 .lexique dt{font-weight:700;margin-top:.8em}.lexique dd{margin:0}
-@media (max-width:380px){.deux{grid-template-columns:1fr}}
+@media (max-width:380px){.deux{grid-template-columns:1fr}.tampon{font-size:3rem}.tampon.moyen{font-size:2.4rem}.tampon.long{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -178,7 +305,7 @@ body.sans-nav #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
 
 <script>
 /* ---------- 1. Constantes et réglages techniques ---------- */
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const ETAT_VERSION = 1;
 const STORE = "verger-v1", METEO_KEY = "verger-meteo";
 const CACHE_HEURES = 3;
@@ -204,14 +331,68 @@ function etatVide() {
     acces: { premierLancement: isoLocal(), code: null }, derniereSauvegarde: null,
     affichage: { texte: 1, theme: "auto" }, analyses: [], prudenceVue: false };
 }
+/* Les données lues (stockage ou sauvegarde importée) ne sont jamais crues sur parole :
+   un champ inconnu ou abîmé est ramené à une valeur sûre, jamais laissé planter l'écran.
+   Les identifiants finissent dans des attributs HTML (data-a="…") : seuls [a-z0-9_-] passent,
+   sinon on en crée un neuf (et on met à jour les liens historique/analyses vers l'arbre). */
+const AGES_CONNUS = ["jeune", "adulte", "vieux"];
+const ID_SUR = /^[A-Za-z0-9_-]{1,40}$/;
+const DATE_SURE = /^\d{4}-\d\d-\d\d$/;
+function idSur(v) { return typeof v === "string" && ID_SUR.test(v); }
 function nettoyer(e) {
+  e = e && typeof e === "object" ? e : {};
   const base = etatVide();
   const out = Object.assign(base, e);
-  out.arbres = (Array.isArray(e.arbres) ? e.arbres : []).filter(a => a && typeof a.id === "string" && typeof a.espece === "string");
-  out.historique = (Array.isArray(e.historique) ? e.historique : []).filter(h => h && /^\d{4}-\d\d-\d\d$/.test(h.date || "") && h.arbreId && h.tailleId);
-  out.affichage = Object.assign({ texte: 1, theme: "auto" }, e.affichage || {});
-  out.analyses = (Array.isArray(e.analyses) ? e.analyses : []).filter(a => a && a.id && a.arbreId && a.resultat && Array.isArray(a.photos));
-  out.acces = Object.assign(etatVide().acces, e.acces || {});
+  const nouveauxIds = new Map();   // ancien id d'arbre → id sûr
+  const pris = new Set();
+  out.arbres = (Array.isArray(e.arbres) ? e.arbres : []).filter(a => a && typeof a === "object" && typeof a.espece === "string" && (typeof a.id === "string" || typeof a.id === "number"))
+    .map(a => {
+      let id = String(a.id);
+      if (!idSur(id) || pris.has(id)) { let n; do { n = uid(); } while (pris.has(n)); nouveauxIds.set(String(a.id), n); id = n; }
+      else nouveauxIds.set(id, id);
+      pris.add(id);
+      return Object.assign({}, a, {
+        id,
+        espece: /^[a-z-]{1,30}$/.test(a.espece) ? a.espece : "inconnue",
+        age: AGES_CONNUS.includes(a.age) ? a.age : "adulte",
+        nom: typeof a.nom === "string" ? a.nom.slice(0, 60) : "",
+        note: typeof a.note === "string" ? a.note.slice(0, 2000) : "",
+        creeLe: DATE_SURE.test(a.creeLe || "") ? a.creeLe : undefined
+      });
+    });
+  const arbreId = v => nouveauxIds.get(String(v));
+  out.historique = (Array.isArray(e.historique) ? e.historique : [])
+    .filter(h => h && DATE_SURE.test(h.date || "") && arbreId(h.arbreId) && idSur(h.tailleId))
+    .map(h => Object.assign({}, h, { arbreId: arbreId(h.arbreId), id: idSur(h.id) ? h.id : uid() }));
+  out.affichage = Object.assign({ texte: 1, theme: "auto" }, e.affichage && typeof e.affichage === "object" ? e.affichage : {});
+  out.affichage.texte = +out.affichage.texte >= 0.8 && +out.affichage.texte <= 2 ? +out.affichage.texte : 1;
+  if (typeof out.affichage.theme !== "string" || !/^[a-z-]{1,20}$/.test(out.affichage.theme)) out.affichage.theme = "auto";
+  const vus = new Set();
+  out.analyses = (Array.isArray(e.analyses) ? e.analyses : [])
+    .filter(a => a && a.id && arbreId(a.arbreId) && a.resultat && typeof a.resultat === "object" && Array.isArray(a.photos))
+    .map(a => {
+      let id = String(a.id);
+      if (!idSur(id) || vus.has(id)) id = uid();
+      vus.add(id);
+      const ratio = +a.ratio;
+      return { id, arbreId: arbreId(a.arbreId), date: DATE_SURE.test(a.date || "") ? a.date : isoLocal(),
+        photos: a.photos.filter(idSur), ratio: Number.isFinite(ratio) && ratio > 0.2 && ratio < 5 ? ratio : 1.3,
+        resultat: nettoyerAnalyse(a.resultat),
+        faites: (Array.isArray(a.faites) ? a.faites : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 5) };
+    });
+  const v = e.verger;
+  if (v && typeof v === "object" && Number.isFinite(+v.lat) && Number.isFinite(+v.lon) && Math.abs(+v.lat) <= 90 && Math.abs(+v.lon) <= 180) {
+    const alt = v.altitude === null || v.altitude === undefined || v.altitude === "" ? null : Math.round(+v.altitude);
+    out.verger = { commune: typeof v.commune === "string" ? v.commune.slice(0, 80) : "Mon verger",
+      codeInsee: typeof v.codeInsee === "string" ? v.codeInsee.slice(0, 10) : null, dep: typeof v.dep === "string" ? v.dep.slice(0, 40) : "",
+      lat: +(+v.lat).toFixed(2), lon: +(+v.lon).toFixed(2),
+      altitude: Number.isFinite(alt) && alt >= 0 && alt <= 3000 ? alt : null,
+      altitudeSource: v.altitudeSource === "manuel" ? "manuel" : "auto" };
+  } else out.verger = null;
+  out.acces = Object.assign(etatVide().acces, e.acces && typeof e.acces === "object" ? e.acces : {});
+  out.prudenceVue = out.prudenceVue === true;
+  if (!DATE_SURE.test(out.derniereSauvegarde || "")) out.derniereSauvegarde = null;
+  if (!out.brouillon || typeof out.brouillon !== "object" || Array.isArray(out.brouillon)) out.brouillon = null;
   return migrer(out);
 }
 function migrer(e) {
@@ -380,7 +561,10 @@ function choisirLieu(c) {
    Niveaux d'un jour : "bon" > "possible" > "eviter", plus "hors" (pas la saison). */
 
 const NIVEAUX = { bon: 3, possible: 2, eviter: 1 };
-const SEUIL_GEL = 0;          // un "gel" = minimale sous 0 °C
+const SEUIL_GEL = 0;          // un "gel" = minimale sous 0 °C, si l'espèce ne donne pas son propre seuil (seuilGelC)
+const RAFALES_EVITER = 40;    // rafales à partir de 40 km/h : pas d'échelle (sécurité)
+const RAFALES_PRUDENCE = 30;  // de 30 à 40 km/h : possible, avec prudence
+const CHALEUR_MARGE = 5;      // de tempMaxEteC à +5 °C : possible tôt le matin ; au-delà : à éviter
 const PROBA_AVERSE = 60;      // au-dessus, un jour sec n'est pas franc
 const JOURS_FIABLES = 6;      // au-delà de J+6, "bon" devient "possible" (prévision lointaine)
 const METEO_VIEILLE_H = 48;   // météo plus ancienne : plafond "possible"
@@ -397,16 +581,30 @@ function ecartJours(a, b) {   // b - a, en jours
 }
 function moisDe(iso) { return +iso.slice(5, 7); }
 
-/* Altitude : +1 semaine par 200 m au-dessus de 300 m, 4 semaines au plus */
+/* Altitude : +1 semaine par 200 m au-dessus de 300 m, 4 semaines au plus.
+   (Même règle que le texte « decalageRegion » de especes.json : les garder d'accord.) */
 function decalageJours(altitude) {
   if (!Number.isFinite(altitude)) return 0;
   return Math.min(28, Math.max(0, Math.round((altitude - 300) / 200 * 7)));
 }
-function saison(taille, iso, decalage) {
-  const m = moisDe(ajouterJours(iso, -decalage));
+function classeMois(taille, m) {
   if ((taille.moisIdeaux || []).includes(m)) return "ideal";
   if ((taille.moisPossibles || []).includes(m)) return "possible";
   return "hors";
+}
+/* Une fenêtre qui finit en été ou en automne (dernier mois de 6 à 10) : l'altitude retarde
+   son début, jamais sa fin, car la fin vient des pluies d'automne et des maladies, pas du
+   calendrier des bourgeons. « finAuPlusTard » ("MM-JJ") ferme la fenêtre quelle que soit l'altitude. */
+function finEteAutomne(taille) {
+  const p = taille.moisPossibles || [];
+  const fin = p[p.length - 1];
+  return fin >= 6 && fin <= 10;
+}
+function saison(taille, iso, decalage) {
+  if (taille.finAuPlusTard && moisDe(iso) >= 6 && iso.slice(5) > taille.finAuPlusTard) return "hors";
+  const s = classeMois(taille, moisDe(ajouterJours(iso, -decalage)));
+  if (decalage > 0 && s !== "hors" && finEteAutomne(taille) && classeMois(taille, moisDe(iso)) === "hors") return "hors";
+  return s;
 }
 
 /* Listes de mois lisibles : [11,12,1,2,3] → "de novembre à mars" ; [7,8] → "en juillet et août" */
@@ -443,13 +641,17 @@ function reglesTaille(espece, taille, regles) {
 }
 
 /* Quel âge d'arbre est concerné par quelle taille.
-   Un vieil arbre reçoit aussi les tailles d'entretien des adultes. */
+   Un vieil arbre reçoit aussi les tailles d'entretien des adultes, SAUF celles qui tombent
+   à la même saison que sa taille de restauration : la restauration les remplace
+   (sinon on ferait les deux le même hiver et on dépasserait le plafond de volume). */
 function taillesApplicables(espece, arbre) {
   const age = arbre.age || "adulte";
+  const propres = espece.tailles.filter(t => t.pourQui === age);
   return espece.tailles.filter(t => {
     const p = t.pourQui || "tous";
     if (p === "tous" || p === age) return true;
-    if (age === "vieux" && p === "adulte") return true;
+    if (age === "vieux" && p === "adulte")
+      return !propres.some(v => (v.moisPossibles || []).some(m => (t.moisPossibles || []).includes(m)));
     return false;
   });
 }
@@ -505,19 +707,33 @@ function verdictJour(espece, taille, iso, ctx) {
       else if (j.pluie > R.pluieMaxMmJour) baisser("eviter", "Pluie prévue ce jour-là (" + arrondi(j.pluie) + "\u00a0mm)");
       else if (connu(j.proba) && j.proba >= PROBA_AVERSE) baisser("possible", "Risque d'averse ce jour-là");
     }
-    if (actif(R.ventMaxKmh)) {
-      if (connu(j.vent) && j.vent > R.ventMaxKmh) baisser("eviter", "Vent fort (" + arrondi(j.vent) + "\u00a0km/h)");
-      else if (connu(j.rafales) && j.rafales > 1.5 * R.ventMaxKmh) baisser("possible", "Rafales à " + arrondi(j.rafales) + "\u00a0km/h : prudence sur l'échelle");
+    // Le vent : on juge d'abord les rafales (sécurité sur l'échelle), puis le vent moyen
+    const rafEviter = actif(R.rafalesMaxKmh) ? R.rafalesMaxKmh : RAFALES_EVITER;
+    if (connu(j.rafales) && j.rafales >= rafEviter) baisser("eviter", "Rafales à " + arrondi(j.rafales) + "\u00a0km/h : pas d'échelle ce jour-là");
+    else if (actif(R.ventMaxKmh) && connu(j.vent) && j.vent > R.ventMaxKmh) baisser("eviter", "Vent fort (" + arrondi(j.vent) + "\u00a0km/h)");
+    else if (connu(j.rafales) && j.rafales >= RAFALES_PRUDENCE) baisser("possible", "Rafales à " + arrondi(j.rafales) + "\u00a0km/h : prudence sur l'échelle");
+    if (actif(R.tempMaxEteC) && connu(j.tmax) && j.tmax > R.tempMaxEteC) {
+      if (j.tmax > R.tempMaxEteC + CHALEUR_MARGE) baisser("eviter", "Trop chaud (" + arrondi(j.tmax) + "\u00a0°C)");
+      else baisser("possible", "Chaud (" + arrondi(j.tmax) + "\u00a0°C) : taille légère seulement, avant 11\u00a0h");
     }
-    if (actif(R.tempMaxEteC) && connu(j.tmax) && j.tmax > R.tempMaxEteC) baisser("eviter", "Trop chaud (" + arrondi(j.tmax) + "\u00a0°C)");
   }
 
+  // Seuil de gel de l'espèce : seuilGelC s'il est donné, sinon le plus bas de 0 °C et de tempMinC
+  // (pommier : −3 °C ; une gelée blanche à −1 °C la veille n'abîme pas le bois).
+  const seuilGel = actif(R.seuilGelC) ? R.seuilGelC : Math.min(SEUIL_GEL, actif(R.tempMinC) ? R.tempMinC : SEUIL_GEL);
   // Les jours d'avant : pas de gel
   const nAvant = Math.min(7, R.joursSansGelAvant || 0);
   for (let k = 1; k <= nAvant; k++) {
     const d = jours[ajouterJours(iso, -k)];
     if (!d || !connu(d.tmin)) { baisser("possible", "Pas de relevé de température pour " + quand(-k)); continue; }
-    if (d.tmin < SEUIL_GEL) { baisser("eviter", "Gel " + quand(-k) + " (" + arrondi(d.tmin) + "\u00a0°C)"); break; }
+    if (d.tmin < seuilGel) { baisser("eviter", "Gel " + quand(-k) + " (" + arrondi(d.tmin) + "\u00a0°C)"); break; }
+  }
+  // Les jours d'après : pas de gel sur les coupes fraîches (noyau : chancre ; pêcher : fleurs ; figuier)
+  const nGelApres = Math.min(7, R.joursSansGelApres || 0);
+  for (let k = 1; k <= nGelApres; k++) {
+    const d = jours[ajouterJours(iso, k)];
+    if (!d || !connu(d.tmin)) { baisser("possible", "Température pas encore connue pour " + quand(k)); continue; }
+    if (d.tmin < seuilGel) { baisser("eviter", "Gel annoncé " + quand(k) + " (" + arrondi(d.tmin) + "\u00a0°C) : les coupes fraîches gèleraient"); break; }
   }
   // Les jours d'après : au sec, pour que les coupes cicatrisent
   const nApres = R.joursSecsApres || 0;
@@ -614,6 +830,7 @@ function validerEspeces(json) {
       if ((t.moisIdeaux || []).some(m => !t.moisPossibles.includes(m))) avertissements.push(e.id + "/" + t.id + " : mois idéal hors des mois possibles");
       const R = reglesTaille(e, t, json.reglesGenerales);
       if ((R.joursSansGelAvant || 0) > 7) avertissements.push(e.id + "/" + t.id + " : plus de 7 jours sans gel demandés (la météo n'en garde que 7)");
+      if (t.finAuPlusTard !== undefined && !/^(0[6-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(t.finAuPlusTard)) erreurs.push(e.id + "/" + t.id + " : finAuPlusTard doit être « MM-JJ » entre juin et décembre");
     }
   }
   return { ok: !erreurs.length, erreurs, avertissements };
@@ -656,6 +873,105 @@ const FRUITS = {
   figuier: '<path d="M24 11c-3 0-4 4-5 7-3 6-9 9-9 16 0 6 6 10 14 10s14-4 14-10c0-7-6-10-9-16-1-3-2-7-5-7z" fill="#6b3d6e"/><path d="M24 12V6" stroke="#6b4a2a" stroke-width="2.5" stroke-linecap="round"/><path d="M25 10c4-5 10-5 13-3-3 4-8 6-13 3z" fill="#4f8a3a"/>'
 };
 function fruit(id) { return '<svg class="fruit" viewBox="0 0 48 48" aria-hidden="true">' + (FRUITS[id] || '<circle cx="24" cy="28" r="14" fill="#8a957f"/>') + '</svg>'; }
+
+/* ---------- Illustrations : l'arbre vivant, la météo, les schémas ----------
+   Style « étiquette de pépinière » : trait encre, deux ou trois aplats, pas de dégradé. */
+const ENCRE = "#1B2418";
+const COULEUR_FRUIT = { pommier: "#E2382B", poirier: "#D9C335", cerisier: "#A8173A", prunier: "#6A4A9C", pecher: "#F29A52", figuier: "#7A3F7E" };
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="18" r="12" fill="#E2382B" stroke="' + ENCRE + '" stroke-width="2.2"/><path d="M16 7V3" stroke="' + ENCRE + '" stroke-width="2.4" stroke-linecap="round"/><path d="M17 6c3-4 8-4 11-2-2 4-7 5-11 2z" fill="#1F6B35" stroke="' + ENCRE + '" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 15a6 6 0 0 1 4-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+/* Ce que le ciel fait un jour donné (d'après la météo gardée) */
+function cielDu(iso) {
+  const j = METEO && METEO.jours[iso];
+  if (!j) return null;
+  return { gel: Number.isFinite(j.tmin) && j.tmin < 0, pluie: (Number.isFinite(j.pluie) && j.pluie >= 1) || (Number.isFinite(j.proba) && j.proba >= 60),
+    nuage: Number.isFinite(j.proba) && j.proba >= 30, vent: Number.isFinite(j.vent) && j.vent >= 35 };
+}
+function iconeMeteo(c) {
+  const s = '<svg viewBox="0 0 48 48" aria-hidden="true">', t = 'stroke="' + ENCRE + '" stroke-width="2.4" stroke-linejoin="round"';
+  const nuage = (x, y) => `<path d="M${x} ${y + 14}h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 8 8 0 0 0-1 18z" fill="#fff" ${t}/>`;
+  if (!c) return s + '<circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4 4"/></svg>';
+  if (c.pluie) return s + nuage(8, 10) + '<path d="M16 34l-3 7M25 34l-3 7M34 34l-3 7" stroke="#2F7DC0" stroke-width="3" stroke-linecap="round"/></svg>';
+  if (c.gel) return s + '<g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19"/><path d="M19 8l5 5 5-5M19 40l5-5 5 5M8 21l7-2-2-7M40 27l-7 2 2 7M8 27l7 2-2 7M40 21l-7-2 2-7"/></g></svg>';
+  const soleil = '<circle cx="' + (c.nuage ? 18 : 24) + '" cy="' + (c.nuage ? 18 : 24) + '" r="' + (c.nuage ? 9 : 10) + '" fill="#FFC23D" ' + t + '/>' +
+    '<g stroke="currentColor" stroke-width="3" stroke-linecap="round" transform="translate(' + (c.nuage ? "-6 -6" : "0 0") + ')">' +
+    [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = Math.PI * a / 180; return '<path d="M' + (24 + Math.cos(r) * 15).toFixed(1) + ' ' + (24 + Math.sin(r) * 15).toFixed(1) + 'L' + (24 + Math.cos(r) * 20).toFixed(1) + ' ' + (24 + Math.sin(r) * 20).toFixed(1) + '"/>'; }).join("") + '</g>';
+  return s + soleil + (c.nuage ? nuage(14, 20) : "") + '</svg>';
+}
+/* La saison de l'arbre, d'après le mois (et l'espèce : le figuier ne fleurit pas comme les autres) */
+function stadeArbre(iso, especeId) {
+  const m = +iso.slice(5, 7);
+  if (m === 12 || m <= 2) return "nu";
+  if (m === 3) return "bourgeons";
+  if (m <= 5) return especeId === "figuier" ? "feuilles" : "fleurs";
+  if (m <= 10) return "fruits";
+  return "automne";
+}
+const STADE_MOT = { nu: "en repos d'hiver", bourgeons: "en bourgeons", fleurs: "en fleurs", feuilles: "en feuilles", fruits: "avec ses fruits", automne: "en couleurs d'automne" };
+/* L'arbre vivant : une seule illustration, qui change avec la saison, le ciel du jour et le verdict */
+function sceneArbre(especeId, iso, ciel, oui, nomEtiquette) {
+  const stade = stadeArbre(iso, especeId), c = ciel || {}, fr = COULEUR_FRUIT[especeId] || "#E2382B";
+  const fondCiel = c.pluie ? "var(--ciel-pluie)" : c.gel ? "var(--ciel-gel)" : "var(--ciel)";
+  let s = '<svg class="scene" viewBox="0 8 360 160" role="img" aria-label="' + esc((ESP[especeId] ? ESP[especeId].nom : "Arbre") + " " + STADE_MOT[stade] + (c.gel ? ", gel" : c.pluie ? ", pluie" : "")) + '">' +
+    '<rect width="360" height="180" fill="' + fondCiel + '"/>';
+  // Ciel
+  if (c.pluie) {
+    s += '<g stroke="#2F7DC0" stroke-width="3" stroke-linecap="round" opacity=".85">' + [[40, 60], [70, 92], [232, 70], [262, 100], [300, 84], [330, 60], [200, 40], [100, 40]].map(([x, y]) => `<path d="M${x} ${y}l-4 10"/>`).join("") + '</g>' +
+      `<path transform="translate(0 16)" d="M252 52h64a18 18 0 0 0 0-36 26 26 0 0 0-49-6 20 20 0 0 0-15 42z" fill="var(--nuage)" stroke="${ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      `<path d="M30 46h40a12 12 0 0 0 0-24 17 17 0 0 0-32-3 13 13 0 0 0-8 27z" fill="var(--nuage)" stroke="${ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  } else {
+    s += `<g stroke="${ENCRE}" stroke-width="3" stroke-linecap="round">` + [0, 40, 80, 120, 160, 200, 240, 280, 320].map(a => { const r = Math.PI * a / 180; return `<path d="M${(302 + Math.cos(r) * 31).toFixed(1)} ${(52 + Math.sin(r) * 31).toFixed(1)}L${(302 + Math.cos(r) * 40).toFixed(1)} ${(52 + Math.sin(r) * 40).toFixed(1)}"/>`; }).join("") + '</g>' +
+      `<circle cx="302" cy="52" r="22" fill="#FFC23D" stroke="${ENCRE}" stroke-width="2.5"/>`;
+    if (c.nuage) s += `<path d="M236 64h44a13 13 0 0 0 0-26 19 19 0 0 0-36-3 14 14 0 0 0-8 29z" fill="var(--nuage)" stroke="${ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  }
+  if (c.gel) s += '<g fill="#fff" stroke="' + ENCRE + '" stroke-width="1.2">' + [[40, 30], [90, 60], [220, 24], [250, 92], [330, 110], [24, 100]].map(([x, y]) => `<path d="M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>`).join("") + '</g>';
+  // Sol : une colline à l'arrière, le pré devant
+  s += `<path d="M0 138C60 118 120 124 180 134S300 120 360 130V180H0Z" fill="${stade === "nu" || stade === "automne" ? "var(--sol-hiver)" : "var(--sol)"}" opacity=".55"/>` +
+    `<path d="M0 156C80 144 150 150 220 154S320 146 360 150V180H0Z" fill="${stade === "nu" || stade === "automne" ? "var(--sol-hiver)" : "var(--sol)"}" stroke="${ENCRE}" stroke-width="2.5"/>`;
+  if (c.gel) s += '<path d="M0 158C80 146 150 152 220 156S320 148 360 152" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 6" stroke-linecap="round"/>';
+  // Tronc et branches (trait encre épais + écorce)
+  const X = 150;
+  s += '<g transform="translate(150 160) scale(' + (stade === "nu" || stade === "bourgeons" ? 1.16 : 0.94) + ') translate(-150 -160)">';
+  const branches = `M${X} 112C${X - 8} 94 ${X - 26} 84 ${X - 44} 66M${X} 112C${X + 10} 92 ${X + 30} 82 ${X + 50} 62M${X} 108C${X} 86 ${X + 2} 66 ${X} 40` +
+    `M${X - 28} 82L${X - 52} 88M${X - 22} 78L${X - 30} 52M${X + 34} 80L${X + 60} 86M${X + 26} 74L${X + 34} 46M${X - 44} 66L${X - 58} 52M${X + 50} 62L${X + 66} 50M${X} 62L${X - 14} 48M${X} 56L${X + 13} 44`;
+  const tronc = `<path d="M${X - 11} 160C${X - 8} 140 ${X - 7} 124 ${X - 5} 106L${X + 5} 106C${X + 7} 124 ${X + 9} 140 ${X + 12} 160Z" fill="var(--bark)" stroke="${ENCRE}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const bois = `<path d="${branches}" fill="none" stroke="${ENCRE}" stroke-width="10" stroke-linecap="round"/><path d="${branches}" fill="none" stroke="var(--bark)" stroke-width="5.5" stroke-linecap="round"/>`;
+  const boules = [[X, 58, 46], [X - 40, 76, 32], [X + 42, 74, 32], [X - 24, 44, 30], [X + 26, 42, 30], [X, 30, 26]];
+  const couronne = (coul, ombre) => boules.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ENCRE}" stroke="${ENCRE}" stroke-width="5"/>`).join("") +
+    boules.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${coul}"/>`).join("") +
+    (ombre ? `<path d="M${X - 64} 84C${X - 40} 104 ${X + 40} 104 ${X + 66} 82C${X + 60} 102 ${X + 30} 108 ${X} 106S${X - 60} 100 ${X - 64} 84Z" fill="${ombre}"/>` : "");
+  if (stade === "nu" || stade === "bourgeons") {
+    s += tronc + bois;
+    if (stade === "bourgeons") s += [[X - 52, 88], [X - 30, 52], [X + 60, 86], [X + 34, 46], [X - 58, 52], [X + 66, 50], [X - 14, 48], [X + 13, 44], [X, 40]].map(([x, y], i) =>
+      `<circle cx="${x}" cy="${y}" r="5.5" fill="${i % 2 ? "#F4A7C0" : "#8CC63F"}" stroke="${ENCRE}" stroke-width="2"/>`).join("");
+    if (c.gel) s += `<path d="${branches}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/>`;
+  } else {
+    s += tronc + `<path d="M${X - 28} 96L${X} 112L${X + 30} 94" fill="none" stroke="${ENCRE}" stroke-width="9" stroke-linecap="round"/><path d="M${X - 28} 96L${X} 112L${X + 30} 94" fill="none" stroke="var(--bark)" stroke-width="4.5" stroke-linecap="round"/>`;
+    if (stade === "fleurs") {
+      s += couronne("#F9D5E2", "#F1B5CA");
+      s += [[X - 30, 40], [X + 10, 24], [X + 40, 58], [X - 50, 74], [X - 6, 70], [X + 28, 86], [X + 56, 76], [X - 20, 92], [X + 20, 48], [X - 36, 60]].map(([x, y]) =>
+        `<g transform="translate(${x} ${y})">` + [0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.cos(a * Math.PI / 180) * 4).toFixed(1)}" cy="${(Math.sin(a * Math.PI / 180) * 4).toFixed(1)}" r="3.4" fill="#fff"/>`).join("") + '<circle r="2" fill="#E8A21B"/></g>').join("");
+    } else if (stade === "automne") {
+      s += couronne("#E9A03B", "#C9782A");
+    } else {
+      s += couronne("#5DA544", "#3F8433");
+      if (stade === "fruits") s += [[X - 30, 46], [X + 12, 28], [X + 42, 62], [X - 48, 80], [X - 4, 74], [X + 30, 90], [X + 60, 80], [X - 18, 96]].map(([x, y]) =>
+        `<circle cx="${x}" cy="${y}" r="${especeId === "cerisier" ? 5 : 7}" fill="${fr}" stroke="${ENCRE}" stroke-width="2"/><circle cx="${x - 2}" cy="${y - 2}" r="1.6" fill="#fff" opacity=".8"/>`).join("");
+    }
+    if (c.gel) s += boules.map(([x, y, r]) => `<path d="M${x - r * .6} ${y - r * .8}a${r} ${r} 0 0 1 ${r * 1.2} 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/>`).join("");
+  }
+  s += '</g>';
+  // Étiquette de pépinière plantée au pied, avec le nom de l'espèce
+  if (nomEtiquette) s += `<g transform="rotate(-5 262 132)"><path d="M262 128V168" stroke="${ENCRE}" stroke-width="4" stroke-linecap="round"/><path d="M262 128V168" stroke="#C99A62" stroke-width="1.6" stroke-linecap="round"/>` +
+    `<rect x="214" y="110" width="96" height="30" rx="6" fill="#FFF8EC" stroke="${ENCRE}" stroke-width="2.5"/><circle cx="224" cy="125" r="2.5" fill="${ENCRE}"/>` +
+    `<text x="268" y="131" text-anchor="middle" style="font:800 15px var(--font-display)" fill="${ENCRE}">${esc(nomEtiquette.toUpperCase())}</text></g>`;
+  // Sécateur qui brille quand c'est oui
+  if (oui) s += `<g transform="translate(58 128) rotate(-30)"><path d="M0 0L-6 -26Q-2 -30 2 -26Z" fill="#E6ECEF" stroke="${ENCRE}" stroke-width="2.2" stroke-linejoin="round"/>` +
+    `<path d="M0 0L8 -24Q12 -24 12 -19Z" fill="#E6ECEF" stroke="${ENCRE}" stroke-width="2.2" stroke-linejoin="round"/>` +
+    `<path d="M-2 2Q-12 14 -10 26Q-6 28 -4 24Q-2 12 2 4Z" fill="#E2382B" stroke="${ENCRE}" stroke-width="2.2" stroke-linejoin="round"/>` +
+    `<path d="M2 2Q12 12 14 24Q10 28 7 24Q4 12 0 4Z" fill="#E2382B" stroke="${ENCRE}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="1" cy="1" r="2.5" fill="${ENCRE}"/></g>` +
+    `<path d="M88 88l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC23D" stroke="${ENCRE}" stroke-width="1.8" stroke-linejoin="round"/><path d="M34 98l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff" stroke="${ENCRE}" stroke-width="1.5"/>`;
+  return s + '</svg>';
+}
 
 function nomArbre(a) { return a.nom || (ESP[a.espece] ? ESP[a.espece].nom : "Arbre"); }
 function pluriel(e, n) { return n > 1 ? "vos " + e.nom.toLowerCase() + "s" : "votre " + e.nom.toLowerCase(); }
@@ -752,8 +1068,9 @@ function bandeauxEtat() {
 let RESULTATS = [], LOC_TROUVEE = null, minuterieRecherche = null;
 function ecranLieu() {
   const modif = !!vue.modif;
-  return (modif ? '<button class="retour" data-act="retour">‹ Retour</button>' : '<div class="tete"><span class="etape">Météo du Verger</span><span class="etape">Étape 1 sur 2</span></div>') +
-    (modif ? "" : '<p class="sous" style="font-size:1.125rem;margin-top:8px">Quand tailler vos arbres fruitiers, selon la météo de chez vous.</p>') +
+  return (modif ? '<button class="retour" data-act="retour">‹ Retour</button>' : '<div class="entete"><p class="marque">' + LOGO + 'Météo du Verger</p><span class="etape">Étape 1 sur 2</span></div>') +
+    (modif ? "" : '<div class="plaque p-bon" style="margin-top:14px">' + sceneArbre("pommier", isoLocal(), {}, true, "") +
+      '<div class="plaque-corps"><p class="plaque-titre" style="font-size:1.625rem">Quand tailler vos arbres fruitiers, selon la météo de chez vous.</p></div></div>') +
     '<h1>' + (modif ? "Changer de lieu" : "Où est votre verger ?") + '</h1>' +
     (modif ? '<p class="muted">Vos arbres ne bougent pas. Seule la météo change.</p>' : "") +
     '<button class="btn" data-act="localiser"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Me localiser</button>' +
@@ -800,18 +1117,15 @@ function ecranChoixArbres() {
     const n = (b[e.id] && b[e.id].n) || 0;
     h += '<div class="tuile' + (n ? " choisie" : "") + '"><button class="tuile-btn" data-act="tuile" data-e="' + e.id + '" aria-pressed="' + (n > 0) + '">' +
       fruit(e.id) + esc(e.nom) + (n ? '<span class="coche">' + icone("fait") + '</span>' : "") + '</button>' +
-      (n ? '<div class="compteur"><button data-act="moins" data-e="' + e.id + '" aria-label="Un ' + esc(e.nom.toLowerCase()) + ' de moins">−</button><output aria-live="polite">' + n + '</output><button data-act="plus" data-e="' + e.id + '" aria-label="Un ' + esc(e.nom.toLowerCase()) + ' de plus">+</button></div>' : "") +
+      (n ? '<div class="compteur"><button data-act="moins" data-e="' + e.id + '" aria-label="Un ' + esc(e.nom.toLowerCase()) + ' de moins">−</button><output aria-live="polite">' + n + '</output><button data-act="plus" data-e="' + e.id + '" aria-label="Un ' + esc(e.nom.toLowerCase()) + ' de plus">+</button></div>' +
+        // L'âge se règle sur la tuile : « Adulte » par défaut, c'est le cas le plus courant
+        '<div class="ages" role="group" aria-label="Âge de ' + esc(pluriel(e, n)) + '">' + Object.keys(AGES).map(k => '<button data-act="age-brouillon" data-e="' + e.id + '" data-age="' + k + '" aria-pressed="' + ((b[e.id].age || "adulte") === k) + '" title="' + esc(AGES[k][1]) + '">' + AGES[k][0] + '</button>').join("") + '</div>' : "") +
       '</div>';
   }
   h += '</div><button class="lien" data-act="aide-espece">Je ne suis pas sûr de l\'espèce ›</button>' +
     (vue.aide ? '<p class="carte petit">Pensez aux fruits de l\'été. Pas de fruits ? Choisissez le plus proche : vous pourrez changer plus tard.</p>' : "");
-  for (const id of choisies) {
-    const e = ESP[id], n = b[id].n, ag = n > 1 ? AGES_PLURIEL : AGES;
-    h += '<h2>' + cap(pluriel(e, n)) + (n > 1 ? " sont plutôt :" : " est plutôt :") + '</h2><div class="choix">' +
-      Object.keys(ag).map(k => '<button data-act="age-brouillon" data-e="' + id + '" data-age="' + k + '" aria-pressed="' + (b[id].age === k) + '"><b>' + ag[k][0] + '</b><span>' + ag[k][1] + '</span></button>').join("") + '</div>';
-  }
-  if (choisies.length) h += '<p class="petit muted">Des âges mélangés ? Choisissez le plus courant. Vous préciserez arbre par arbre ensuite.</p>';
-  h += '<div style="position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));margin-top:16px">' +
+  if (choisies.length) h += '<p class="petit muted"><strong>Jeune</strong> : moins de 5 ans. <strong>Âgé</strong> : gros tronc, bois mort, peu de fruits. Des âges mélangés ? Vous préciserez arbre par arbre ensuite.</p>';
+  h += '<div class="pied-collant">' +
     '<button class="btn" data-act="valider-arbres" aria-disabled="' + !total + '">' + (total ? "Voir quand tailler (" + total + (total > 1 ? " arbres)" : " arbre)") : "Voir quand tailler") + '</button>' +
     (total ? "" : '<p class="petit muted" style="text-align:center;margin:0">Choisissez au moins une espèce.</p>') + '</div>';
   return h;
@@ -835,42 +1149,97 @@ function groupes(L) {
   return [...g.values()].sort((a, b) => (ordre[a.type] - ordre[b.type]) ||
     (a.type === "afaire" ? niv[a.item.semaine[0].niveau] - niv[b.item.semaine[0].niveau] : 0));
 }
+let DERNIER_TAMPON = "";
+function meteoDuJourHTML(iso) {
+  const j = METEO && METEO.jours[iso];
+  if (!j) return "";
+  const c = cielDu(iso), mots = [];
+  mots.push(c.pluie ? (j.pluie >= 0.5 ? "Pluie, " + fmt(j.pluie) + " mm" : "Averses possibles") : c.gel ? "Gelée" : c.nuage ? "Nuageux, sec" : "Ensoleillé");
+  if (Number.isFinite(j.vent) && j.vent >= 25) mots.push("vent " + fmt(j.vent) + " km/h");
+  else if (Number.isFinite(j.vent)) mots.push("peu de vent");
+  const temp = Number.isFinite(j.tmin) && Number.isFinite(j.tmax) ? fmt(j.tmin) + " → " + fmt(j.tmax) + " °C" : "";
+  return '<div class="meteo-jour">' + iconeMeteo(c) + '<div>' + (temp ? '<div class="temp">' + esc(temp) + '</div>' : "") + '<div class="ciel">' + esc(mots.join(" · ")) + '</div></div></div>';
+}
 function ecranAujourdhui() {
   const ctx = contexte(), auj = ctx.aujourdhui, L = listeAujourdhui(etat.arbres, ctx);
-  let h = '<div class="tete"><h1 style="margin-bottom:0">Météo du Verger</h1>' + pastille() + '</div>' +
-    '<p class="sous">' + esc(etat.verger.commune) + ' · ' + esc(jourLong(auj)) + '</p>' + bandeauxEtat() + bandeauMeteo();
-  if (vue.bienvenue) h += '<div class="bandeau ok"><span>C\'est prêt. Voici quand tailler ' + (etat.arbres.length > 1 ? "vos " + etat.arbres.length + " arbres" : "votre arbre") + '.</span><button class="lien" data-act="fermer-bienvenue" aria-label="Fermer ce message">✕</button></div>';
+  let h = '<div class="entete"><p class="marque">' + LOGO + 'Météo du Verger</p>' + pastille() + '</div>' +
+    '<p class="sous">' + esc(etat.verger.commune) + ' · ' + esc(cap(jourLong(auj))) + '</p>' + bandeauxEtat() + bandeauMeteo();
   if (!etat.arbres.length) return h + '<div class="carte"><p>Aucun arbre pour l\'instant. Ajoutez le premier : cela prend 20 secondes.</p><button class="btn" data-act="ajouter">+ Ajouter un arbre</button></div>';
 
-  /* La grande carte : peut-on tailler aujourd'hui, et quoi ? */
+  /* La plaque du verdict : un mot énorme, l'arbre, une raison, la météo du jour */
   const enSaison = L.aFaire.concat(L.aSurveiller);
   const bons = L.aFaire.filter(c => c.semaine[0].niveau === "bon");
   const possibles = L.aFaire.filter(c => c.semaine[0].niveau === "possible");
-  let carte = '<div class="carte"><p class="etiquette">Aujourd\'hui</p>';
   const premier = bons[0] || possibles[0];
+  let type, mot, titre, raison, bouton = "", espece = (premier || enSaison[0] || L.plusTard[0] || L.dejaFait[0] || { espece: ESP[etat.arbres[0].espece] || {} }).espece;
   if (premier) {
     const v = premier.semaine[0];
-    carte += '<p class="grand v-' + v.niveau + '">' + icone(v.niveau) + '<span>' + (v.niveau === "bon" ? "Bon jour pour tailler " : "Possible pour ") + esc(nomsEspeces(bons.length ? bons : possibles)) + '</span></p>' +
-      '<p>' + esc(v.niveau === "bon" ? (resumeMeteo(auj) ? "Temps favorable : " + minuscule(resumeMeteo(auj)) + "." : "Temps favorable.") : raisonCourte(v) + ".") + '</p>';
     const k = premier.semaine.findIndex((j, i) => i > 0 && j.niveau === "eviter");
-    if (k > 0) carte += '<p><strong>' + esc(jourRelatif(premier.semaine[k].iso, auj, true)) + ', à éviter :</strong> ' + esc(minuscule(raisonCourte(premier.semaine[k]))) + '.</p>';
-    carte += '<button class="btn" data-act="fiche" data-e="' + premier.espece.id + '" data-t="' + premier.taille.id + '" data-a="' + premier.arbre.id + '">Comment tailler ' + (premier.espece.nom === "Figuier" ? "un figuier" : "un " + esc(premier.espece.nom.toLowerCase())) + ' ›</button>';
+    if (v.niveau === "bon") {
+      type = "bon"; mot = "Oui"; titre = "Taillez " + nomsEspeces(bons) + " aujourd'hui.";
+      raison = k > 0 ? jourRelatif(premier.semaine[k].iso, auj, true).replace(/ \d.*/, "") + " : " + minuscule(raisonCourte(premier.semaine[k])) + ". Profitez-en."
+        : "Pas de gel, pas de pluie, pas de vent fort.";
+    } else {
+      type = "possible"; mot = "Oui, mais…"; titre = "Possible pour " + nomsEspeces(possibles) + ".";
+      raison = raisonCourte(v) + ".";
+    }
+    bouton = '<button class="btn" data-act="fiche" data-e="' + premier.espece.id + '" data-t="' + premier.taille.id + '" data-a="' + premier.arbre.id + '">Comment tailler ' + (premier.espece.nom === "Figuier" ? "un figuier" : "un " + esc(premier.espece.nom.toLowerCase())) + ' ›</button>';
   } else if (enSaison.length) {
     const v = enSaison[0].semaine[0];
-    carte += '<p class="grand v-eviter">' + icone("eviter") + '<span>Pas de taille aujourd\'hui</span></p><p>' + esc(raisonCourte(v)) + '.</p>';
+    type = "eviter"; mot = "Pas aujourd'hui"; titre = raisonCourte(v) + ".";
     let prochain = null;
     for (const c of L.aFaire) { const i = c.semaine.findIndex(j => j.niveau === "bon"); if (i > 0 && (!prochain || c.semaine[i].iso < prochain.iso)) prochain = c.semaine[i]; }
     if (!prochain) for (const c of L.aFaire) { const i = c.semaine.findIndex(j => j.niveau === "possible"); if (i > 0 && (!prochain || c.semaine[i].iso < prochain.iso)) prochain = c.semaine[i]; }
-    carte += prochain ? '<p><strong>Prochain ' + (prochain.niveau === "bon" ? "bon jour" : "jour possible") + ' : ' + esc(jourLong(prochain.iso)) + '.</strong></p>'
-      : '<p><strong>Pas de bon jour cette semaine.</strong> Revenez voir dans quelques jours : la prévision change.</p>';
+    raison = prochain ? "Prochain " + (prochain.niveau === "bon" ? "bon jour" : "jour possible") + " : " + jourLong(prochain.iso) + "."
+      : "Pas de bon jour cette semaine. Revenez voir : la prévision change.";
   } else if (L.plusTard.length) {
     const p = L.plusTard[0];
-    carte += '<p class="grand v-hors">' + icone("hors") + '<span>Rien à tailler en ce moment</span></p>' +
-      '<p>Prochaine taille : ' + esc(pluriel(p.espece, 2).replace("vos ", "les ")) + ', ' + esc(p.prochaine ? p.prochaine.texte : "plus tard") + '.</p>';
+    type = "hors"; mot = "Pas la saison"; titre = "Rien à tailler en ce moment.";
+    raison = "Prochaine taille : " + pluriel(p.espece, 2).replace("vos ", "les ") + ", " + (p.prochaine ? p.prochaine.texte : "plus tard") + ".";
   } else {
-    carte += '<p class="grand v-bon">' + icone("bon") + '<span>Tous vos arbres sont taillés pour cette saison</span></p><p>Bravo !</p>';
+    type = "bon"; mot = "Bravo"; titre = "Tous vos arbres sont taillés pour cette saison.";
+    raison = "Il n'y a plus qu'à attendre les fruits.";
   }
-  h += carte + '</div>';
+  // Le tampon ne s'anime qu'à l'arrivée d'un nouveau verdict, pas à chaque mise à jour
+  const cle = auj + type + mot, anim = cle !== DERNIER_TAMPON; DERNIER_TAMPON = cle;
+  const taille = mot.length > 12 ? " long" : mot.length > 6 ? " moyen" : "";
+  h += '<section class="plaque p-' + type + (anim ? " anim" : "") + '" aria-label="Verdict du jour">' +
+    sceneArbre(espece.id, auj, cielDu(auj), type === "bon" || type === "possible", espece.nom) +
+    '<div class="plaque-corps"><p class="tampon' + taille + '">' + esc(mot) + '</p>' +
+    '<p class="plaque-titre">' + esc(titre) + '</p><p class="plaque-raison">' + esc(raison) + '</p>' +
+    meteoDuJourHTML(auj) + bouton + '</div></section>';
+
+  /* Le ruban des 7 jours : une pastille par jour, un toucher montre le détail */
+  if (enSaison.length) {
+    const jours = []; let meilleur = -1, score = 0;
+    for (let k = 0; k < 7; k++) {
+      const bonsK = L.aFaire.filter(c => c.semaine[k].niveau === "bon"), possK = L.aFaire.filter(c => c.semaine[k].niveau === "possible");
+      const s = bonsK.length * 10 + possK.length;
+      if (s > score) { score = s; meilleur = k; }
+      let niveau, texte, sous;
+      if (bonsK.length) {
+        niveau = "bon"; texte = cap(nomsEspeces(bonsK).replace(/votre |vos /g, "")); sous = resumeMeteo(bonsK[0].semaine[k].iso);
+        const autres = possK.filter(c => !bonsK.some(x => x.espece.id === c.espece.id));
+        if (autres.length) sous += (sous ? " · " : "") + "possible aussi : " + nomsEspeces(autres).replace(/votre |vos /g, "");
+      }
+      else if (possK.length) { niveau = "possible"; texte = cap(nomsEspeces(possK).replace(/votre |vos /g, "")); sous = raisonCourte(possK[0].semaine[k]); }
+      else {
+        niveau = "eviter"; texte = "Rien à tailler";
+        const v = enSaison.map(c => c.semaine[k]).find(j => j.niveau === "eviter");
+        sous = v ? raisonCourte(v) : "";
+      }
+      jours.push({ k, niveau, texte, sous, iso: ajouterJours(auj, k) });
+    }
+    const choisi = Number.isInteger(vue.jour) ? vue.jour : 0, J = jours[choisi];
+    h += '<div class="ruban-legende"><h2>Cette semaine</h2>' + (meilleur >= 0 ? '<span>★ meilleur jour</span>' : "") + '</div>' +
+      '<div class="ruban" role="group" aria-label="Les 7 prochains jours">' + jours.map(l => {
+        const d = dateObj(l.iso), nom = l.k === 0 ? "Auj." : cap(JOURS[d.getDay()].slice(0, 3));
+        return '<button data-act="jour" data-k="' + l.k + '" class="r-' + l.niveau + '" aria-pressed="' + (l.k === choisi) + '" aria-label="' + esc(jourRelatif(l.iso, auj, true) + " : " + MOTS[l.niveau] + ", " + l.texte) + '">' +
+          (l.k === meilleur ? '<span class="etoile" aria-hidden="true">★</span>' : "") + '<span class="jn">' + nom + '</span><span class="jd">' + d.getDate() + '</span>' + icone(l.niveau) + '</button>';
+      }).join("") + '</div>' +
+      '<div class="jour-detail j-' + J.niveau + '" role="status"><span class="quand">' + esc(jourRelatif(J.iso, auj, true)) + (J.k === meilleur ? " · le meilleur jour" : "") + '</span>' +
+      verdictHTML(J.niveau, J.texte) + (J.sous ? '<br><span class="petit">' + esc(J.sous) + '</span>' : "") + '</div>';
+  }
 
   /* Arbre par arbre (les arbres semblables sont regroupés) */
   h += '<h2>Arbre par arbre</h2><ul class="liste">';
@@ -892,33 +1261,6 @@ function ecranAujourdhui() {
       '<span class="corps"><span class="titre">' + esc(titre) + '</span> <span class="petit muted">· ' + esc(c.taille.nom) + '</span><br>' + ligne + '</span><span class="chevron">›</span></button></li>';
   }
   h += '</ul>';
-
-  /* Cette semaine : quoi tailler, jour par jour */
-  if (enSaison.length) {
-    const lignes = []; let meilleur = -1, score = 0;
-    for (let k = 0; k < 7; k++) {
-      const bonsK = L.aFaire.filter(c => c.semaine[k].niveau === "bon"), possK = L.aFaire.filter(c => c.semaine[k].niveau === "possible");
-      const s = bonsK.length * 10 + possK.length;
-      if (s > score) { score = s; meilleur = k; }
-      let niveau, texte, sous;
-      if (bonsK.length) {
-        niveau = "bon"; texte = cap(nomsEspeces(bonsK).replace(/votre |vos /g, "")); sous = resumeMeteo(bonsK[0].semaine[k].iso);
-        const autres = possK.filter(c => !bonsK.some(x => x.espece.id === c.espece.id));
-        if (autres.length) sous += (sous ? " · " : "") + "possible aussi : " + nomsEspeces(autres).replace(/votre |vos /g, "");
-      }
-      else if (possK.length) { niveau = "possible"; texte = cap(nomsEspeces(possK).replace(/votre |vos /g, "")); sous = raisonCourte(possK[0].semaine[k]); }
-      else {
-        niveau = "eviter"; texte = "Rien à tailler";
-        const v = enSaison.map(c => c.semaine[k]).find(j => j.niveau === "eviter");
-        sous = v ? raisonCourte(v) : "";
-      }
-      lignes.push({ k, niveau, texte, sous, iso: ajouterJours(auj, k) });
-    }
-    h += '<h2>Cette semaine</h2>';
-    if (meilleur >= 0) h += '<p>Le meilleur jour : <strong>' + esc(jourRelatif(lignes[meilleur].iso, auj, true).replace("Aujourd'hui", "aujourd'hui").replace("Demain", "demain")) + '</strong>.</p>';
-    h += '<ul class="liste">' + lignes.map(l => '<li class="jour j-' + l.niveau + (l.k === meilleur ? " meilleur" : "") + '"><div class="ligne" style="cursor:default"><span class="corps"><span class="quand">' +
-      esc(jourRelatif(l.iso, auj)) + '</span>' + verdictHTML(l.niveau, l.texte) + (l.sous ? '<br><span class="petit">' + esc(l.sous) + '</span>' : "") + '</span></div></li>').join("") + '</ul>';
-  }
   h += '<button class="btn sec" data-act="actualiser" style="margin-top:20px">Actualiser la météo</button>';
   return h;
 }
@@ -933,34 +1275,39 @@ function ecranArbres() {
   let h = '<h1>Mes arbres</h1><p class="sous">' + etat.arbres.length + (etat.arbres.length > 1 ? " arbres" : " arbre") +
     (aTailler.length ? " · " + aTailler.length + " encore à tailler" : "") + '</p>' + bandeauxEtat();
   if (!etat.arbres.length) h += '<p class="carte">Aucun arbre pour l\'instant. Ajoutez le premier : cela prend 20 secondes.</p>';
-  if (aTailler.length) {
-    h += '<h2>À tailler en ce moment</h2>';
-    for (const a of aTailler) {
-      const c = enCours(a), v = c.semaine[0];
-      h += '<div class="carte"><div style="display:flex;gap:12px;align-items:center">' + fruit(a.espece) + '<div><div class="titre" style="font-weight:700">' + esc(nomArbre(a)) + '</div>' +
-        '<div class="petit muted">' + AGES[a.age || "adulte"][0] + ' · ' + esc(c.taille.nom) + '</div></div></div>' +
-        '<p style="margin:10px 0 0">' + verdictHTML(v.niveau, v.niveau === "bon" ? "Bon jour aujourd'hui" : (v.niveau === "eviter" ? "À éviter aujourd'hui" : "Possible aujourd'hui")) + '</p>' +
-        '<div class="deux" style="margin-top:12px"><button class="btn" data-act="taille" data-a="' + a.id + '" data-t="' + c.taille.id + '">' + icone("fait") + 'C\'est taillé</button>' +
-        '<button class="btn sec" data-act="arbre" data-a="' + a.id + '" data-t="' + c.taille.id + '">Voir les 14 jours ›</button></div></div>';
+  /* Les arbres d'une même espèce sont rangés ensemble ; une seule action par arbre */
+  const auj = ctx.aujourdhui, rang = a => aTailler.includes(a) ? 0 : faits.includes(a) ? 1 : 2;
+  const especes = [...new Set(etat.arbres.map(a => a.espece))]
+    .sort((x, y) => Math.min(...etat.arbres.filter(a => a.espece === x).map(rang)) - Math.min(...etat.arbres.filter(a => a.espece === y).map(rang)));
+  for (const id of especes) {
+    const arbres = etat.arbres.filter(a => a.espece === id).sort((x, y) => rang(x) - rang(y)), e = ESP[id], n = arbres.length;
+    const reste = arbres.filter(a => aTailler.includes(a)).length;
+    const nom = e ? e.nom : "Espèce inconnue";
+    let resume;
+    if (reste) resume = n === 1 ? "À tailler en ce moment" : reste === n ? "Tous à tailler en ce moment" : reste + (reste > 1 ? " restent" : " reste") + " à tailler";
+    else if (arbres.every(a => faits.includes(a))) resume = n > 1 ? "Tous taillés pour cette saison" : "Taillé pour cette saison";
+    else { const p = L.plusTard.find(c => c.espece.id === id); resume = p && p.prochaine ? "Prochaine taille " + p.prochaine.texte.replace(/ \(.*\)/, "") : "En attente de la saison"; }
+    h += '<section class="groupe"><div class="groupe-tete">' + fruit(id) + '<div><h2>' + esc(nom + (n > 1 ? "s" : "")) + (n > 1 ? ' <span class="num">×' + n + '</span>' : "") + '</h2><p>' + esc(resume) + '</p></div></div>';
+    for (const a of arbres) {
+      const c = enCours(a), age = a.age && a.age !== "adulte" && AGES[a.age] ? " · " + AGES[a.age][0] : "";
+      let statut, action = "";
+      if (c) {
+        const v = c.semaine[0];
+        statut = '<span class="badge b-' + v.niveau + '">' + icone(v.niveau) + (v.niveau === "bon" ? "Bon jour" : v.niveau === "eviter" ? "À éviter" : "Possible") + '</span>';
+        action = '<button class="btn-taille" data-act="taille" data-a="' + a.id + '" data-t="' + c.taille.id + '">' + icone("fait") + 'C\'est taillé</button>';
+      } else if (faits.includes(a)) {
+        const f = L.dejaFait.filter(x => x.arbre.id === a.id).sort((x, y) => y.date.localeCompare(x.date))[0], k = ecartJours(f.date, auj);
+        statut = '<span class="fait-ok' + (JUSTE_TAILLE === a.id ? " coche-pop" : "") + '">' + icone("fait") + (k <= 0 ? "Taillé aujourd'hui" : k === 1 ? "Taillé hier" : "Taillé il y a " + k + " jours") + ' ✓</span>';
+      } else {
+        const p = L.plusTard.find(x => x.arbre.id === a.id);
+        statut = '<span class="badge b-hors">' + icone("hors") + (p && p.prochaine ? "Attend " + esc(p.prochaine.texte.replace(/^à partir d[e'] ?/, "").replace(/ \(.*\)/, "")) : "En attente") + '</span>';
+      }
+      h += '<div class="arbre-l"><button class="ligne" data-act="arbre" data-a="' + a.id + '"' + (c ? ' data-t="' + c.taille.id + '"' : "") + '><span class="corps"><span class="titre">' + esc(nomArbre(a)) + '</span>' +
+        (age ? '<span class="muted">' + esc(age) + '</span>' : "") + '<br>' + statut + '</span>' + (action ? "" : '<span class="chevron" aria-hidden="true">›</span>') + '</button>' + action + '</div>';
     }
+    h += '</section>';
   }
-  if (attente.length) {
-    h += '<h2>En attente de la saison</h2><ul class="liste">';
-    for (const a of attente) {
-      const p = L.plusTard.filter(c => c.arbre.id === a.id)[0];
-      h += '<li><button class="ligne" data-act="arbre" data-a="' + a.id + '">' + fruit(a.espece) + '<span class="corps"><span class="titre">' + esc(nomArbre(a)) + '</span><br><span class="petit muted">' +
-        AGES[a.age || "adulte"][0] + (p && p.prochaine ? " · " + esc(p.taille.nom.toLowerCase()) + " " + esc(p.prochaine.texte) : "") + '</span></span><span class="chevron">›</span></button></li>';
-    }
-    h += '</ul>';
-  }
-  if (faits.length) {
-    h += '<h2>Déjà taillés cette saison</h2><ul class="liste">';
-    for (const a of faits) {
-      const f = L.dejaFait.filter(c => c.arbre.id === a.id).sort((x, y) => y.date.localeCompare(x.date))[0];
-      h += '<li><button class="ligne" data-act="arbre" data-a="' + a.id + '">' + fruit(a.espece) + '<span class="corps"><span class="titre">' + esc(nomArbre(a)) + '</span><br><span class="petit muted">Taillé le ' + esc(dateCourte(f.date)) + '</span></span><span class="chevron">›</span></button></li>';
-    }
-    h += '</ul>';
-  }
+  JUSTE_TAILLE = null;
   return h + '<button class="btn" data-act="ajouter" style="margin-top:20px">+ Ajouter un arbre</button>';
 }
 
@@ -1020,9 +1367,8 @@ function ecranArbre() {
   h += '<h2>Analyse photo</h2><p class="petit muted">Photographiez l\'arbre : l\'appli marque ce qu\'il faut couper, étape par étape.</p>' +
     '<button class="btn" data-act="nouvelle-photo" data-a="' + a.id + '">Analyser une photo de cet arbre</button>';
   if (analyses.length) h += '<ul class="liste">' + analyses.slice(0, 5).map(x => '<li><button class="ligne" data-act="voir-analyse" data-id="' + x.id + '"><span class="corps">Photo du ' + esc(dateCourte(x.date) + " " + x.date.slice(0, 4)) + '<br><span class="petit muted">' + x.resultat.etapes.length + ' étapes · ' + (x.faites || []).length + ' faites</span></span><span class="chevron">›</span></button></li>').join("") + '</ul>';
-  h += '<h2>Supprimer</h2>';
-  if (vue.supprimer) h += '<div class="carte"><p>Supprimer ' + esc(nomArbre(a)) + ' ? Ses dates de taille seront effacées.</p><div class="deux"><button class="btn sec" data-act="supprimer-non">Garder</button><button class="btn danger" data-act="supprimer-oui">Supprimer</button></div></div>';
-  else h += '<button class="btn sec" data-act="supprimer">Supprimer cet arbre</button>';
+  if (vue.supprimer) h += '<div class="carte" style="margin-top:32px"><p>Supprimer ' + esc(nomArbre(a)) + ' ? Ses dates de taille seront effacées.</p><div class="deux"><button class="btn sec" data-act="supprimer-non">Garder</button><button class="btn danger" data-act="supprimer-oui">Supprimer</button></div></div>';
+  else h += '<p style="margin-top:32px;text-align:center"><button class="lien danger" data-act="supprimer">Supprimer cet arbre</button></p>';
   return h;
 }
 
@@ -1056,12 +1402,77 @@ function arreterVeille() { try { if (veille) veille.release(); } catch (e) {} ve
 function ecranPas() {
   const e = ESP[vue.e], t = e.tailles.find(x => x.id === vue.t), i = vue.i || 0, n = t.etapes.length, der = i === n - 1;
   garderEcranAllume();
-  return '<div class="tete"><button class="retour" data-act="retour">‹ Quitter</button><span class="etape">Étape ' + (i + 1) + ' sur ' + n + '</span></div>' +
-    '<p class="sous">' + esc(e.nom) + ' · ' + esc(t.nom) + '</p><p class="pas-texte">' + esc(t.etapes[i]) + '</p>' +
+  return '<div class="pas-page"><div class="tete"><button class="retour" data-act="retour">‹ Quitter</button><span class="etape">Étape ' + (i + 1) + ' sur ' + n + '</span></div>' +
+    '<div class="progres" aria-hidden="true">' + t.etapes.map((x, k) => '<i' + (k <= i ? ' class="fait"' : "") + '></i>').join("") + '</div>' +
+    '<div class="schema">' + schemaEtape(t.etapes[i]) + '</div>' +
+    '<p class="pas-texte">' + esc(t.etapes[i]) + '</p>' +
     (der ? '<div class="attention"><strong>⚠ Attention</strong>' + esc(t.attention) + '</div>' : "") +
-    '<div class="pied-pas"><button class="btn sec" data-act="pas" data-i="' + (i - 1) + '"' + (i === 0 ? ' aria-disabled="true"' : "") + '>‹ Étape précédente</button>' +
-    (der ? (vue.a ? '<button class="btn" data-act="fini">J\'ai fini, c\'est taillé</button>' : '<button class="btn" data-act="retour">Terminer</button>')
-      : '<button class="btn" data-act="pas" data-i="' + (i + 1) + '">Étape suivante ›</button>') + '</div>';
+    '<div class="pied-pas"><button class="btn sec" data-act="pas" data-i="' + (i - 1) + '" aria-label="Étape précédente"' + (i === 0 ? ' aria-disabled="true"' : "") + '>‹</button>' +
+    (der ? (vue.a ? '<button class="btn" data-act="fini">J\'ai fini, c\'est taillé ✓</button>' : '<button class="btn" data-act="retour">Terminer ✓</button>')
+      : '<button class="btn" data-act="pas" data-i="' + (i + 1) + '">Suivant ›</button>') + '</div></div>';
+}
+/* Un schéma par étape, choisi d'après les mots de la consigne (même dessin pour tous les arbres) */
+function schemaEtape(texte) {
+  const t = texte.toLowerCase(), E = ENCRE, B = "#7A4A26", R = "#A8174F", V = "#1F6B35", F = "#5DA544";
+  const trait = (d, w, c) => `<path d="${d}" fill="none" stroke="${E}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c || B}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const coupe = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#FFF8EC" stroke-width="11" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${R}" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 5"/>`;
+  const pill = (x, y, txt, fond, enc) => { const w = Math.round(txt.length * 8.4 + 22); return `<rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15" fill="${fond}" stroke="${E}" stroke-width="2"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" style="font:700 15.5px var(--font-body)" fill="${enc || E}">${txt}</text>`; };
+  const ok = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${V}" stroke="${E}" stroke-width="2"/><path d="M${x - 6} ${y}l4 4 8-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const non = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${R}" stroke="${E}" stroke-width="2"/><path d="M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  const num = (x, y, n) => `<circle cx="${x}" cy="${y}" r="13" fill="#FFC23D" stroke="${E}" stroke-width="2"/><text x="${x}" y="${y + 6}" text-anchor="middle" style="font:800 17px var(--font-display)" fill="${E}">${n}</text>`;
+  const bouton = (x, y, c, r) => `<circle cx="${x}" cy="${y}" r="${r || 6}" fill="${c}" stroke="${E}" stroke-width="2"/>`;
+  const fleche = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 10; return `<path d="M${x1} ${y1}L${x2} ${y2}M${x2 - h * Math.cos(a - .5)} ${y2 - h * Math.sin(a - .5)}L${x2} ${y2}L${x2 - h * Math.cos(a + .5)} ${y2 - h * Math.sin(a + .5)}" fill="none" stroke="${E}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  const secateur = (x, y, k, rot) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k})"><path d="M0 0L-6 -26Q-2 -30 2 -26Z" fill="#E6ECEF" stroke="${E}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0L8 -24Q12 -24 12 -19Z" fill="#E6ECEF" stroke="${E}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-2 2Q-12 14 -10 26Q-6 28 -4 24Q-2 12 2 4Z" fill="#E2382B" stroke="${E}" stroke-width="2.2" stroke-linejoin="round"/><path d="M2 2Q12 12 14 24Q10 28 7 24Q4 12 0 4Z" fill="#E2382B" stroke="${E}" stroke-width="2.2" stroke-linejoin="round"/><circle cx="1" cy="1" r="2.5" fill="${E}"/></g>`;
+  const arbre = (vase) => `<path d="M150 168C152 150 154 132 155 112L165 112C166 132 168 150 170 168Z" fill="${B}" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    trait(vase ? "M160 114C140 96 112 80 92 46M160 114C180 96 208 80 228 46M160 112C150 90 132 64 128 30M160 112C170 90 188 64 192 30" : "M160 114C140 96 112 80 92 46M160 114C180 96 208 80 228 46M160 112L160 18", 7);
+  let s;
+  if (/désinfect|lames/.test(t)) {
+    s = secateur(118, 92, 2.3, -25) + `<path d="M228 34C246 60 252 74 252 86a22 22 0 0 1-44 0c0-12 6-26 20-52z" fill="#CFE6F5" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/><path d="M218 88a10 10 0 0 0 8 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+      `<path d="M60 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC23D" stroke="${E}" stroke-width="1.8"/>` + pill(232, 142, "Alcool à 70°", "#fff");
+  } else if (/3 fois|trois fois/.test(t)) {
+    s = `<rect x="18" y="-4" width="44" height="180" fill="${B}" stroke="${E}" stroke-width="2.5"/><ellipse cx="70" cy="84" rx="14" ry="24" fill="${B}" stroke="${E}" stroke-width="2.5"/>` + trait("M66 84C140 84 220 88 312 94", 24) +
+      `<path d="M206 110L206 96" stroke="${R}" stroke-width="5" stroke-linecap="round"/>` + coupe(236, 66, 236, 116) + coupe(86, 62, 86, 108) +
+      num(206, 136, 1) + num(236, 40, 2) + num(86, 136, 3) + pill(150, 26, "Près du bourrelet", "#fff") + fleche(118, 36, 92, 60);
+  } else if (/bois mort|cassé|malade/.test(t)) {
+    s = trait("M8 136C80 126 170 112 312 74", 14) + trait("M112 122C122 94 140 64 150 34", 8, "#B5AE98") +
+      `<path d="M128 90l8 4M138 70l-7 2M144 52l6 3" stroke="${E}" stroke-width="2" stroke-linecap="round"/>` + coupe(100, 104, 132, 114) +
+      trait("M220 104C232 84 244 66 262 50", 6) + bouton(262, 50, F, 6) + bouton(242, 74, F, 5) + ok(286, 36) + pill(150, 20, "Bois mort", "#EFE3CC") + non(92, 150);
+  } else if (/gourmand/.test(t)) {
+    s = trait("M8 128C100 124 200 120 312 112", 14) + trait("M168 122C168 92 170 60 172 14", 7, F) +
+      `<path d="M171 60c10-8 20-8 26-4-6 8-16 10-26 4zM170 90c-10-8-20-8-26-4 6 8 16 10 26 4z" fill="${F}" stroke="${E}" stroke-width="2"/>` + coupe(152, 108, 186, 108) +
+      trait("M70 126C80 112 92 104 108 100", 5) + bouton(110, 98, "#F4A7C0", 6) + bouton(90, 108, "#F4A7C0", 5) + ok(124, 80) + pill(258, 46, "Gourmand", "#D9F0D3") + fleche(206, 48, 184, 50);
+  } else if (/croise/.test(t)) {
+    s = trait("M14 156C100 116 200 80 306 26", 11) + trait("M38 34C120 66 214 116 306 150", 9) + coupe(78, 36, 64, 70) + non(160, 136) + ok(296, 54) + pill(170, 22, "Elles se frottent", "#fff");
+  } else if (/coursonne|bouquets|boutons/.test(t)) {
+    s = trait("M8 132C100 120 200 108 312 96", 14);
+    for (const [x, y] of [[70, 124], [140, 116], [210, 108], [270, 101]]) s += trait(`M${x} ${y}l10 -24`, 6) + bouton(x + 10, y - 28, "#F4A7C0", 7) + bouton(x + 2, y - 14, "#F4A7C0", 5);
+    s += pill(160, 30, "Coursonnes : à garder", "#D9F0D3") + ok(300, 62);
+  } else if (/éclairciss/.test(t)) {
+    s = trait("M8 30C100 40 200 42 312 32", 8);
+    for (const cx of [110, 236]) {
+      [[-26, 90], [-8, 100], [10, 96], [28, 86]].forEach(([dx, y], k) => { s += `<path d="M${cx} 42L${cx + dx} ${y - 14}" stroke="${E}" stroke-width="2.5"/><circle cx="${cx + dx}" cy="${y}" r="15" fill="#E2382B" stroke="${E}" stroke-width="2.2"/>`; if (k % 2) s += non(cx + dx + 12, y + 14); });
+    }
+    s += pill(160, 150, "1 ou 2 par bouquet", "#fff");
+  } else if (/bourgeon|feuilles/.test(t)) {
+    s = `<path d="M206 46L262 12" stroke="#C9B79C" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 10" opacity=".9"/>` + trait("M30 166C80 130 150 84 206 48", 10) +
+      `<ellipse cx="0" cy="0" rx="7" ry="11" transform="translate(206 32) rotate(30)" fill="${F}" stroke="${E}" stroke-width="2"/>` + bouton(150, 72, F, 6) + bouton(98, 112, F, 6) +
+      coupe(196, 18, 232, 38) + pill(90, 34, "5 mm au-dessus", "#fff") + fleche(164, 34, 190, 31) + ok(232, 70);
+  } else if (/charpenti/.test(t)) {
+    s = `<path d="M155 170L157 20L163 20L165 170Z" fill="${B}" stroke="${E}" stroke-width="2.5" stroke-linejoin="round"/>` +
+      trait("M160 120C130 108 104 92 80 70", 6, F) + trait("M160 110C190 96 214 82 238 60", 6, F) + trait("M160 92C140 78 128 62 118 40", 6, F) + trait("M160 86C180 72 196 56 204 36", 6, F) +
+      trait("M160 144C140 140 124 136 110 138", 4) + coupe(146, 132, 150, 152) + trait("M160 150C178 146 194 144 206 146", 4) + coupe(170, 140, 172, 160) +
+      ok(80, 70) + ok(238, 60) + ok(118, 40) + ok(204, 36);
+  } else if (/flèche|sommet/.test(t)) {
+    s = arbre(false) + trait("M160 60L160 14", 7, F) + pill(244, 22, "La flèche", "#D9F0D3") + fleche(206, 22, 174, 22);
+  } else if (/jours secs|matin|temps|orage/.test(t)) {
+    s = "";
+    [36, 124, 212].forEach((x, k) => { s += `<rect x="${x}" y="22" width="72" height="104" rx="10" fill="#fff" stroke="${E}" stroke-width="2.5"/><rect x="${x}" y="22" width="72" height="24" rx="10" fill="${R}" stroke="${E}" stroke-width="2.5"/><circle cx="${x + 36}" cy="84" r="14" fill="#FFC23D" stroke="${E}" stroke-width="2.2"/>` +
+      [0, 60, 120, 180, 240, 300].map(a => `<path d="M${x + 36 + Math.cos(a * Math.PI / 180) * 19} ${84 + Math.sin(a * Math.PI / 180) * 19}l${Math.cos(a * Math.PI / 180) * 6} ${Math.sin(a * Math.PI / 180) * 6}" stroke="${E}" stroke-width="2.5" stroke-linecap="round"/>`).join("") + ok(x + 60, 122); });
+    s += pill(160, 154, "Plusieurs jours au sec", "#fff");
+  } else {
+    s = arbre(true) + `<circle cx="160" cy="40" r="18" fill="#FFC23D" stroke="${E}" stroke-width="2.5"/>` + fleche(160, 64, 160, 98) + secateur(268, 120, 1.4, -20);
+  }
+  return '<svg viewBox="0 0 320 170" role="img" aria-label="Schéma de l\'étape"><rect width="320" height="170" fill="#FFF8EC"/>' + s + '</svg>';
 }
 
 /* ===== Ajouter un arbre ===== */
@@ -1110,15 +1521,20 @@ function ecranReglages() {
     h += '<button class="btn" data-act="exporter">Enregistrer dans un fichier</button><button class="btn sec" data-act="importer">Récupérer une sauvegarde</button>';
   }
   const cle = lireCle();
-  h += '<h2>Analyse photo (essai personnel)</h2><p class="petit">L\'analyse des photos passe par Claude, avec votre propre clé (plateforme développeurs d\'Anthropic). Comptez quelques centimes par analyse. La clé reste sur ce téléphone : elle n\'est ni dans l\'appli publiée, ni dans les sauvegardes.</p>' +
+  // La clé API est un réglage technique : rangée dans un repli « Mode avancé »
+  h += '<details class="avance" id="avance"' + (vue.avance ? " open" : "") + '><summary>Mode avancé</summary><div class="dedans">' +
+    '<h2>Analyse photo (essai personnel)</h2><p class="petit">L\'analyse des photos passe par Claude, avec votre propre clé (plateforme développeurs d\'Anthropic). Comptez quelques centimes par analyse. La clé reste sur ce téléphone : elle n\'est ni dans l\'appli publiée, ni dans les sauvegardes.</p>' +
     (cle ? '<p>Clé enregistrée : <strong>' + esc(cle.slice(0, 7) + "…" + cle.slice(-4)) + '</strong></p><button class="btn sec" data-act="cle-effacer">Effacer la clé</button>'
-      : '<label for="cle-ia">Votre clé API</label><input id="cle-ia" type="password" autocomplete="off" placeholder="sk-ant-…"><button class="btn" data-act="cle-enregistrer">Enregistrer la clé</button>');
+      : '<label for="cle-ia">Votre clé API</label><input id="cle-ia" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"><button class="btn" data-act="cle-enregistrer">Enregistrer la clé</button>') +
+    '</div></details>';
   h += '<h2>À propos</h2><ul class="liste">' +
     [["decide", "Comment l'appli décide"], ["meteo", "D'où viennent la météo et les conseils"], ["lexique", "Mots utiles"]].map(([p, m]) => '<li><button class="ligne" data-act="page" data-p="' + p + '"><span class="corps">' + m + '</span><span class="chevron">›</span></button></li>').join("") + '</ul>' +
     '<p class="petit muted" style="margin-top:16px">Ces conseils aident à choisir le jour. Ils ne remplacent pas votre œil : en cas de doute, coupez moins.</p>' +
     '<p class="petit muted">Météo du Verger, version ' + APP_VERSION + '</p>';
   return h;
 }
+
+document.addEventListener("toggle", e => { if (e.target.id === "avance") { vue.avance = e.target.open; history.replaceState({ v: vue }, ""); } }, true);
 
 /* ===== Pages d'information ===== */
 const LEXIQUE = [
@@ -1194,18 +1610,41 @@ $("#fichier-import").addEventListener("change", e => {
     let d = null;
     try { d = JSON.parse(r.result); } catch (err) {}
     if (!d || d.app !== "meteo-du-verger" || !Array.isArray(d.arbres)) { toast("Ce fichier n'est pas une sauvegarde de Météo du Verger. Vos arbres actuels n'ont pas été touchés."); return; }
-    modifier({ importPret: d });
+    // On nettoie tout de suite (âges inconnus, identifiants douteux, verger abîmé…) : l'écran de confirmation
+    // et l'import ne voient que des données sûres. Les arbres rejetés sont comptés pour le dire.
+    let propre;
+    try { propre = nettoyer({ verger: d.verger, arbres: d.arbres, historique: d.historique, analyses: d.analyses }); }
+    catch (err) { toast("Cette sauvegarde est abîmée. Vos arbres actuels n'ont pas été touchés."); return; }
+    if (!propre.arbres.length) { toast("Cette sauvegarde ne contient aucun arbre lisible. Vos arbres actuels n'ont pas été touchés."); return; }
+    modifier({ importPret: { app: d.app, exporteLe: typeof d.exporteLe === "string" && DATE_SURE.test(d.exporteLe.slice(0, 10)) ? d.exporteLe.slice(0, 10) : null,
+      verger: propre.verger, arbres: propre.arbres, historique: propre.historique, analyses: propre.analyses,
+      ignores: d.arbres.length - propre.arbres.length } });
   };
   r.readAsText(f);
 });
 
 /* ---------- Actions (un seul écouteur pour tous les boutons) ---------- */
+/* Petite fête quand un arbre est taillé : quelques feuilles tombent (rien si l'on a demandé moins d'animations) */
+let JUSTE_TAILLE = null;
+function feuilles() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"), couleurs = ["#5DA544", "#1F6B35", "#E9A03B", "#FFC23D", "#8FD07F"];
+  box.className = "feuilles"; box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 16; i++) {
+    const f = document.createElement("i");
+    f.style.cssText = "left:" + (4 + Math.random() * 88) + "%;background:" + couleurs[i % couleurs.length] + ";--dx:" + Math.round(Math.random() * 80 - 40) + "px;--rot:" +
+      Math.round(Math.random() * 540 - 270) + "deg;--t:" + (Math.random() * .35).toFixed(2) + "s;--d:" + (1.3 + Math.random() * .7).toFixed(2) + "s;width:" + (16 + Math.random() * 12) + "px;height:" + (16 + Math.random() * 12) + "px";
+    f.addEventListener("animationend", () => { f.remove(); if (!box.children.length) box.remove(); });
+    box.appendChild(f);
+  }
+  document.body.appendChild(box);
+}
 function noterTaille(arbreId, tailleId, decalage) {
   const a = etat.arbres.find(x => x.id === arbreId);
   const ligne = { id: uid(), arbreId, tailleId, date: ajouterJours(isoLocal(), decalage || 0), approx: false };
-  etat.historique.push(ligne); sauver(); rafraichir();
+  etat.historique.push(ligne); sauver(); JUSTE_TAILLE = arbreId; rafraichir(); feuilles();
   const quand = { 0: "aujourd'hui", "-1": "hier", "-2": "avant-hier" }[decalage || 0];
-  toast(nomArbre(a) + " : noté taillé " + quand + ".", () => { etat.historique = etat.historique.filter(x => x.id !== ligne.id); sauver(); rafraichir(); });
+  toast("C'est fait ! " + nomArbre(a) + " taillé " + quand + ".", () => { etat.historique = etat.historique.filter(x => x.id !== ligne.id); sauver(); rafraichir(); });
 }
 const ACTIONS = {
   retour: () => history.back(),
@@ -1238,9 +1677,11 @@ const ACTIONS = {
     for (const id of ids) for (let i = 1; i <= b[id].n; i++)
       etat.arbres.push({ id: uid(), espece: id, nom: b[id].n > 1 ? ESP[id].nom + " " + i : ESP[id].nom, age: b[id].age || "adulte", note: "", creeLe: isoLocal() });
     etat.brouillon = null; sauver();
-    aller({ nom: "aujourdhui", bienvenue: true }, true);
+    aller({ nom: "aujourdhui" }, true);
+    toast("C'est prêt. Voici quand tailler " + (etat.arbres.length > 1 ? "vos " + etat.arbres.length + " arbres" : "votre arbre") + ".");
   },
   "fermer-bienvenue": () => modifier({ bienvenue: false }),
+  jour: d => modifier({ jour: +d.k }),
   arbre: d => aller({ nom: "arbre", id: d.a, taille: d.t || null }),
   fiche: d => aller({ nom: "fiche", e: d.e, t: d.t, a: d.a || null, depuis: ONGLET_DE[vue.nom] }),
   pas: d => { const i = +d.i; if (i < 0) return; if (vue.nom === "pas") modifier({ i }); else aller({ nom: "pas", e: vue.e, t: vue.t, a: vue.a, i, depuis: vue.depuis }); },
@@ -1259,6 +1700,9 @@ const ACTIONS = {
     const a = etat.arbres.find(x => x.id === vue.id);
     etat.arbres = etat.arbres.filter(x => x.id !== vue.id);
     etat.historique = etat.historique.filter(x => x.arbreId !== vue.id);
+    // Ses analyses et leurs photos partent avec lui (stockage du téléphone et futures sauvegardes)
+    (etat.analyses || []).filter(an => an.arbreId === vue.id).forEach(an => (an.photos || []).forEach(photoEffacer));
+    etat.analyses = (etat.analyses || []).filter(an => an.arbreId !== vue.id);
     sauver(); aller({ nom: "arbres" }, true); toast(nomArbre(a) + " supprimé.");
   },
   ajouter: () => aller({ nom: "ajout" }),
@@ -1288,7 +1732,7 @@ const ACTIONS = {
     ecrire(STORE + "-avant-import", JSON.stringify(etat));
     etat = nettoyer(Object.assign({}, etat, { verger: d.verger || etat.verger, arbres: d.arbres, historique: d.historique || [], analyses: d.analyses || [] }));
     sauver(); effacer(METEO_KEY); METEO = null; chargerMeteo(true);
-    modifier({ importPret: null }); toast("Sauvegarde récupérée : " + etat.arbres.length + " arbres.");
+    modifier({ importPret: null }); toast("Sauvegarde récupérée : " + etat.arbres.length + " arbres." + (d.ignores > 0 ? " " + d.ignores + " arbre(s) illisible(s) ignoré(s)." : ""));
   },
   page: d => aller({ nom: "page", p: d.p })
 };
@@ -1312,7 +1756,6 @@ document.addEventListener("click", e => {
    La clé API est tapée dans Réglages et reste sur ce téléphone : jamais dans le code, jamais dans les sauvegardes.
    Pour la vente, l'appel passera par un relais (même format de réponse, autre adresse). */
 const IA_URL = "https://api.anthropic.com/v1/messages";
-const IA_MODELE = "claude-sonnet-5-5";
 const CLE_KEY = "verger-cle-ia";
 const PHOTO_MAX = 1568;            // côté long envoyé à l'IA : assez pour voir, sans payer trop
 const TYPES = {
@@ -1417,97 +1860,222 @@ async function versBase64(blob) {
   const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
   c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
   const url = c.toDataURL("image/jpeg", 0.85);
+  bmp.close && bmp.close();
   return url.slice(url.indexOf(",") + 1);
 }
-
-/* --- La demande à Claude : réponse forcée dans un format fixe (outil « rendre_analyse ») --- */
-const OUTIL_ANALYSE = {
-  name: "rendre_analyse",
-  description: "Renvoie à l'appli l'analyse de taille de l'arbre photographié.",
-  input_schema: { type: "object", required: ["photoUtilisable", "resume", "etapes", "marques"], properties: {
-    photoUtilisable: { type: "boolean", description: "false si on ne voit pas l'arbre entier ou si la photo ne permet pas de conseiller" },
-    raison: { type: "string", description: "Si la photo est inutilisable : ce qu'il faut refaire, une phrase, vouvoiement" },
-    resume: { type: "string", description: "Une ou deux phrases sur l'état de l'arbre, vouvoiement" },
-    etapes: { type: "array", maxItems: 5, items: { type: "object", required: ["numero", "type", "titre", "conseil"], properties: {
-      numero: { type: "integer", description: "1, 2, 3… dans l'ordre du travail" },
-      type: { type: "string", enum: ["mort", "gui", "haut", "coupe"] },
-      titre: { type: "string", description: "6 mots au plus, verbe d'action, ex. « Enlever le gui (9 boules) »" },
-      conseil: { type: "string", description: "Deux phrases au plus, simples, vouvoiement" },
-      quand: { type: "string", description: "Ex. « cet hiver », « l'hiver prochain », « après la récolte »" } } } },
-    marques: { type: "array", maxItems: 16, items: { type: "object", required: ["etape", "forme"], properties: {
-      etape: { type: "integer", description: "numéro de l'étape concernée" },
-      forme: { type: "string", enum: ["cercle", "trait"] },
-      x: { type: "number", description: "cercle : centre, de 0 (gauche) à 1 (droite) de la photo 1" },
-      y: { type: "number", description: "cercle : centre, de 0 (haut) à 1 (bas) de la photo 1" },
-      r: { type: "number", description: "cercle : rayon, en fraction de la largeur de la photo 1" },
-      points: { type: "array", description: "trait : 2 à 4 points [x, y] le long de la partie à enlever, du bout de la branche jusqu'au point de coupe (dernier point)",
-        items: { type: "array", items: { type: "number" } } },
-      sure: { type: "boolean", description: "false si la marque est incertaine" } } } }
-  } }
-};
-function consignesIA(arbre, espece, ctx) {
-  const dec = decalageJours(ctx.altitude);
-  const tailles = taillesApplicables(espece, arbre).map(t => {
-    const s = saison(t, ctx.aujourdhui, dec);
-    return "- " + t.nom + " (" + (s === "hors" ? "pas en ce moment" : s === "ideal" ? "période idéale" : "période possible") + ") : " + t.attention;
-  }).join("\n");
-  return "Vous êtes un arboriculteur expérimenté qui conseille un particulier débutant, en français, en le vouvoyant.\n" +
-    "Arbre : " + espece.nom.toLowerCase() + ", " + AGES[arbre.age || "adulte"][0].toLowerCase() + ". Date : " + jourLong(ctx.aujourdhui) + ".\n" +
-    "Tailles possibles pour cet arbre, avec leur point d'attention :\n" + tailles + "\n\n" +
-    "Regardez la photo 1 (de face, c'est sur elle que l'appli dessinera les marques)" + (CAM.photos[1] ? " et la photo 2 (de côté, pour mieux comprendre la profondeur ; ne la marquez pas)" : "") + ".\n" +
-    "Repérez seulement ce qui se voit clairement : bois mort ou malade (type mort), boules de gui (type gui), têtes trop hautes ou trop touffues (type haut), branches à raccourcir (type coupe).\n" +
-    "Règles :\n" +
-    "- 5 étapes au plus, dans l'ordre du travail : la sécurité d'abord (bois mort), puis le gui, puis le reste.\n" +
-    "- Une étape = un seul type. Toutes les marques d'une étape portent son numéro.\n" +
-    "- Mieux vaut moins de marques, mais justes. Marquez « sure: false » ce dont vous doutez.\n" +
-    "- Cercles : centrés sur la zone, rayon juste assez grand pour l'entourer. Traits : du bout de la branche jusqu'au point de coupe.\n" +
-    "- Vieil arbre : jamais plus d'un quart du bois par an ; étalez sur plusieurs hivers et dites-le dans « quand ».\n" +
-    "- Respectez la saison de l'espèce (arbres à noyau : grosses coupes en été seulement).\n" +
-    "- Si l'arbre n'est pas entier sur la photo 1, ou si elle est inutilisable, mettez photoUtilisable à false et dites quoi refaire.\n" +
-    "Répondez uniquement avec l'outil rendre_analyse.";
-}
-async function demanderAnalyse(arbre) {
-  const cle = lireCle();
-  if (!cle) throw Object.assign(new Error("pas de clé"), { code: "cle" });
-  const espece = ESP[arbre.espece], ctx = contexte();
-  const contenu = [{ type: "text", text: "Photo 1 (de face) :" },
-    { type: "image", source: { type: "base64", media_type: "image/jpeg", data: await versBase64(CAM.photos[0].blob) } }];
-  if (CAM.photos[1]) contenu.push({ type: "text", text: "Photo 2 (de côté) :" },
-    { type: "image", source: { type: "base64", media_type: "image/jpeg", data: await versBase64(CAM.photos[1].blob) } });
-  contenu.push({ type: "text", text: consignesIA(arbre, espece, ctx) });
-  let r;
+/* --- Photo gardée sur le téléphone : réduite (1600 px, JPEG 0,8), orientation appliquée.
+   Une photo de galerie fait 3 à 8 Mo ; réduite, 300 à 500 ko. Les marques sont en fractions (0 à 1) :
+   elles restent justes. Si la réduction échoue (vieil iOS), on garde l'original plutôt que rien. --- */
+const PHOTO_GARDEE_MAX = 1600, PHOTO_GARDEE_QUALITE = 0.8;
+async function reduirePhoto(blob) {
   try {
-    r = await fetch(IA_URL, { method: "POST", headers: {
-      "content-type": "application/json", "x-api-key": cle, "anthropic-version": "2023-06-01",
-      "anthropic-dangerous-direct-browser-access": "true" },
-      body: JSON.stringify({ model: IA_MODELE, max_tokens: 2500, tools: [OUTIL_ANALYSE],
-        tool_choice: { type: "tool", name: "rendre_analyse" }, messages: [{ role: "user", content: contenu }] }) });
-  } catch (e) { throw Object.assign(new Error("réseau"), { code: "reseau" }); }
-  if (r.status === 401 || r.status === 403) throw Object.assign(new Error("clé refusée"), { code: "cle-refusee" });
-  if (r.status === 429 || r.status === 529 || r.status >= 500) throw Object.assign(new Error("occupé " + r.status), { code: "occupe" });
-  if (!r.ok) { let t = ""; try { t = (await r.json()).error.message; } catch (e) {} throw Object.assign(new Error(t || "HTTP " + r.status), { code: "autre" }); }
-  const j = await r.json();
-  const bloc = (j.content || []).find(b => b.type === "tool_use" && b.name === "rendre_analyse");
-  if (!bloc) throw Object.assign(new Error("réponse sans analyse"), { code: "autre" });
-  return nettoyerAnalyse(bloc.input);
+    const bmp = await createImageBitmap(blob, { imageOrientation: "from-image" });
+    const k = Math.min(1, PHOTO_GARDEE_MAX / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close && bmp.close();
+    const petit = await new Promise(ok => c.toBlob(ok, "image/jpeg", PHOTO_GARDEE_QUALITE));
+    return petit && petit.size < blob.size ? petit : blob;
+  } catch (e) { return blob; }
 }
-/* Ne jamais faire confiance aveuglément à la réponse : on borne tout, on jette ce qui est incohérent */
+
+/* === IA DEBUT === */
+/* --- Analyse photo : consignes, schéma de réponse et contrôle de la réponse ---
+   SOURCE UNIQUE, réutilisée telle quelle par la page claude.ai (aller-retour par fichier) et par le futur relais :
+   seul le transport change. Ce bloc ne dépend ni de l'écran, ni du stockage : on peut l'extraire entre
+   les marqueurs IA DEBUT / IA FIN et l'exécuter ailleurs (node, page artifact). Exports : IA_EXPORTS en bas. */
+const IA_MODELE = "claude-sonnet-5-5";
+const IA_FORMAT = "verger-analyse";       // nom du format de résultat (aller-retour par fichier)
+const IA_VERSION = 2;                     // v2 : champs pro, diametre, alertes
+const IA_TYPES_AIDE = { mort: "Enlever le bois mort ou malade", gui: "Couper la branche sous la boule de gui",
+  haut: "Abaisser ou alléger", coupe: "Raccourcir jusqu'à la barre" };
+const IA_DIAMETRES = ["<3 cm", "3-8 cm", ">8 cm"];
+const IA_ALERTES = ["securite", "maladie", "photo"];
+const IA_PREFIXE_PRO = "Faites appel à un élagueur.";
+
+/* Consignes fixes : à envoyer comme « system ». Le contexte variable (arbre, date, hauteur) va dans le message. */
+const IA_CONSIGNES = [
+  "Vous êtes un arboriculteur expérimenté et prudent. Vous conseillez un particulier débutant, en français, en le vouvoyant, à partir de photos de son arbre fruitier. L'appli dessine vos marques sur la photo 1 et présente vos étapes une par une. Votre réponse suit exactement le schéma JSON demandé.",
+  "",
+  "CE QUE VOUS REPÉREZ (seulement ce qui se voit clairement sur la photo)",
+  "- type « mort » : bois mort ou malade. En hiver, sur un arbre sans feuilles, le bois mort se distingue mal du bois au repos : ne marquez que les indices nets (écorce qui se décolle, aucun bourgeon, branche cassée ou pendante). En été : branche sans feuilles au milieu d'un feuillage vert. Les lichens et la mousse ne sont PAS du bois mort : une branche couverte de lichen est souvent bien vivante. En cas de doute, sure = false et conseillez de gratter l'écorce avec l'ongle : vert dessous = vivant.",
+  "- type « gui » : boules de gui. Sur une petite branche, coupez la branche porteuse en reculant de 20 à 30 cm au-delà de l'ancrage, sinon le gui repart. Sur une charpentière ou sur le tronc, ne coupez jamais la charpentière : coupez la touffe au ras, chaque hiver.",
+  "- type « haut » : tête trop haute ou trop touffue. L'étêtage (couper le sommet ou les grosses branches au milieu, en laissant des moignons) est interdit : il affaiblit l'arbre et provoque une forêt de gourmands. Pour abaisser, coupez sur relais : juste au-dessus d'une branche latérale tournée vers l'extérieur, d'un diamètre au moins égal au tiers de la branche coupée. Étalez sur 2 ou 3 ans, jamais d'un coup. Cerisier, prunier, pêcher : en été seulement.",
+  "- type « coupe » : branche à raccourcir ou à supprimer (gourmand, branche qui se croise ou qui rentre au centre). Le point de coupe (dernier point du trait) est toujours juste au-dessus d'un bourgeon ou d'une ramification visible, ou au ras du bourrelet à la base de la branche : jamais au milieu d'une branche nue, jamais de moignon. Si la ramification n'est pas visible sur la photo, sure = false.",
+  "",
+  "SÉCURITÉ (passe avant tout)",
+  "- Chaque étape porte « pro ». pro = true si : la coupe est à plus de 2 m au-dessus des pieds de la personne, ou demande une tronçonneuse, ou porte sur une branche de plus de 8 cm de diamètre ou sur une charpentière, ou l'arbre est près d'une ligne électrique, d'un toit ou d'une route, ou l'arbre semble fragile (tronc creux ou fendu, arbre penché, champignons au pied). Avec pro = true, le conseil explique ce que l'élagueur fera ; l'appli affiche « Faites appel à un élagueur ».",
+  "- Chaque étape porte « diametre », la grosseur des branches à couper : « <3 cm » (sécateur), « 3-8 cm » (coupe-branches ou scie), « >8 cm » (grosse branche : pro = true).",
+  "- La hauteur réelle de l'arbre ne se voit pas sur une photo. Si le message ne donne pas la hauteur, toute coupe au-dessus de la tête est pro = true, et ajoutez une alerte de type « photo » qui demande d'indiquer la hauteur approximative ou de refaire la photo avec une personne debout au pied de l'arbre.",
+  "- Quand une étape demande de monter, le conseil le rappelle en peu de mots : échelle trépied sur sol plat, jamais seul, jamais de tronçonneuse sur l'échelle ; de préférence un outil à long manche (perche élagueuse, échenilloir) depuis le sol.",
+  "- Grosse branche (plus de 3 cm) : coupe en trois temps (entaille dessous, coupe un peu plus loin, coupe finale près du bourrelet).",
+  "",
+  "VOLUME ET SAISON",
+  "- Volume total enlevé cette année, toutes étapes confondues : 20 % au plus pour un arbre adulte (cerisier : 15 à 20 %), 25 % au plus pour un arbre âgé. Ce qui dépasse ce plafond passe à l'an prochain : dites-le dans « quand ».",
+  "- Respectez la saison de l'espèce donnée dans le message. Arbres à noyau (cerisier, prunier, pêcher) : grosses coupes en été seulement, jamais par temps humide.",
+  "- Pêcher : ne proposez pas la taille de fructification (rameaux d'un an, invisibles sur une photo d'ensemble). Limitez-vous au bois mort, à la forme en gobelet (centre ouvert) et à la hauteur.",
+  "",
+  "MALADIES : signalez sans poser de diagnostic, dans « alertes » de type « maladie », avec « possible …, à confirmer ». Exemples : pousses noircies et recourbées en crosse sur un poirier ou un pommier (possible feu bactérien : prévenir la FREDON), feuilles au reflet argenté (possible maladie du plomb), plaies creusées avec écoulement de gomme ou bois éclaté (possible chancre).",
+  "",
+  "LA PHOTO",
+  "- Si l'arbre n'est pas entier sur la photo 1, ou si elle ne permet pas de conseiller, photoUtilisable = false, « raison » dit quoi refaire, et étapes et marques sont vides.",
+  "- En été, si le feuillage cache la charpente, dites-le dans une alerte de type « photo » et proposez de refaire la photo en hiver, sans feuilles.",
+  "- Mieux vaut moins de marques, mais justes. sure = false pour toute marque dont vous doutez.",
+  "",
+  "FORMAT",
+  "- 5 étapes au plus, dans l'ordre du travail : la sécurité d'abord (bois mort), puis le gui, puis le reste. Numérotez 1, 2, 3…",
+  "- Une étape = un seul type. Toutes les marques d'une étape portent son numéro. 16 marques au plus.",
+  "- Coordonnées en fractions de la photo 1 : x de 0 (gauche) à 1 (droite), y de 0 (haut) à 1 (bas). Cercle : centré sur la zone, rayon (fraction de la largeur) juste assez grand pour l'entourer. Trait : 2 à 4 points le long de la partie à enlever, du bout de la branche jusqu'au point de coupe (dernier point). Ne marquez pas la photo 2.",
+  "- titre : 6 mots au plus, verbe d'action, ex. « Enlever le gui (9 boules) ». conseil : 2 ou 3 phrases simples. quand : ex. « cet hiver », « l'été prochain », « après la récolte ».",
+  "- resume : une ou deux phrases sur l'état de l'arbre. alertes : liste vide s'il n'y a rien à signaler. raison : chaîne vide si la photo est utilisable."
+].join("\n");
+
+/* Schéma de la réponse (sortie structurée : output_config.format, type json_schema).
+   Limites de l'API : pas de maxItems ni de minimum/maximum (nettoyerAnalyse borne tout après coup). */
+const IA_SCHEMA = {
+  type: "object", additionalProperties: false,
+  required: ["photoUtilisable", "raison", "resume", "alertes", "etapes", "marques"],
+  properties: {
+    photoUtilisable: { type: "boolean", description: "false si on ne voit pas l'arbre entier ou si la photo ne permet pas de conseiller" },
+    raison: { type: "string", description: "Si la photo est inutilisable : ce qu'il faut refaire, une phrase. Sinon chaîne vide." },
+    resume: { type: "string", description: "Une ou deux phrases sur l'état de l'arbre" },
+    alertes: { type: "array", description: "Sécurité, maladie possible, photo à refaire ou hauteur à préciser. Vide si rien.", items: {
+      type: "object", additionalProperties: false, required: ["type", "texte"], properties: {
+        type: { type: "string", enum: IA_ALERTES },
+        texte: { type: "string", description: "Une phrase, vouvoiement" } } } },
+    etapes: { type: "array", description: "5 au plus, dans l'ordre du travail", items: {
+      type: "object", additionalProperties: false, required: ["numero", "type", "titre", "conseil", "quand", "pro", "diametre"], properties: {
+        numero: { type: "integer", description: "1, 2, 3… dans l'ordre du travail" },
+        type: { type: "string", enum: Object.keys(IA_TYPES_AIDE) },
+        titre: { type: "string", description: "6 mots au plus, verbe d'action" },
+        conseil: { type: "string", description: "2 ou 3 phrases simples, vouvoiement" },
+        quand: { type: "string", description: "Ex. « cet hiver », « l'hiver prochain », « après la récolte »" },
+        pro: { type: "boolean", description: "true : travail pour un élagueur (hauteur > 2 m, tronçonneuse, branche > 8 cm ou charpentière, ligne électrique/toit/route, arbre fragile, hauteur inconnue et coupe au-dessus de la tête)" },
+        diametre: { type: "string", enum: IA_DIAMETRES, description: "Grosseur des branches à couper" } } } },
+    marques: { type: "array", description: "16 au plus, sur la photo 1", items: {
+      type: "object", additionalProperties: false, required: ["etape", "forme", "sure"], properties: {
+        etape: { type: "integer", description: "numéro de l'étape concernée" },
+        forme: { type: "string", enum: ["cercle", "trait"] },
+        x: { type: "number", description: "cercle : centre, de 0 (gauche) à 1 (droite) de la photo 1" },
+        y: { type: "number", description: "cercle : centre, de 0 (haut) à 1 (bas) de la photo 1" },
+        r: { type: "number", description: "cercle : rayon, en fraction de la largeur de la photo 1" },
+        points: { type: "array", description: "trait : 2 à 4 points [x, y], du bout de la branche jusqu'au point de coupe (dernier point)",
+          items: { type: "array", items: { type: "number" } } },
+        sure: { type: "boolean", description: "false si la marque est incertaine" } } } }
+  }
+};
+
+/* Le message variable, à partir d'un contexte simple (aucune dépendance à l'appli) :
+   { espece: "Pommier", especeId: "pommier", age: "Âgé", ageId: "vieux", date: "lundi 10 février 2027",
+     tailles: [{ nom, periode, attention }], photo2: true, hauteurM: 6 | null } */
+function iaMessageContexte(c) {
+  const plafond = c.ageId === "vieux" ? "25 %" : c.especeId === "cerisier" ? "15 à 20 %" : "20 %";
+  const h = Number.isFinite(c.hauteurM) && c.hauteurM > 0
+    ? "Hauteur approximative de l'arbre, donnée par la personne : " + c.hauteurM + " m."
+    : "Hauteur de l'arbre : inconnue (toute coupe au-dessus de la tête est pro = true ; ajoutez l'alerte « photo » qui demande la hauteur).";
+  return "Arbre : " + String(c.espece || "").toLowerCase() + ", " + String(c.age || "adulte").toLowerCase() + ". Date : " + c.date + ".\n" +
+    h + "\n" +
+    "Plafond de volume pour cet arbre cette année : " + plafond + ", toutes étapes confondues.\n" +
+    "Tailles prévues pour cet arbre, avec leur période et leur point d'attention :\n" +
+    (c.tailles || []).map(t => "- " + t.nom + " (" + t.periode + ") : " + t.attention).join("\n") + "\n\n" +
+    "Analysez la photo 1 (de face : les marques se dessinent sur elle)" +
+    (c.photo2 ? " et la photo 2 (de côté, pour comprendre la profondeur ; ne la marquez pas)" : "") + ".";
+}
+
+/* Corps de la requête Messages API (clé personnelle ou relais). images : JPEG en base64, photo 1 d'abord. */
+function iaCorpsRequete(images, contexte) {
+  const contenu = [];
+  images.forEach((data, i) => contenu.push({ type: "text", text: i === 0 ? "Photo 1 (de face) :" : "Photo 2 (de côté) :" },
+    { type: "image", source: { type: "base64", media_type: "image/jpeg", data } }));
+  contenu.push({ type: "text", text: iaMessageContexte(contexte) });
+  return { model: IA_MODELE, max_tokens: 16000, system: IA_CONSIGNES,
+    messages: [{ role: "user", content: contenu }],
+    output_config: { format: { type: "json_schema", schema: IA_SCHEMA } },
+    fallbacks: "default" };   // en cas de refus des filtres de sécurité, l'API relance sur un modèle de repli
+}
+const IA_ENTETES = { "anthropic-version": "2023-06-01", "anthropic-beta": "server-side-fallback-2026-07-01" };
+
+/* Lit la réponse de l'API : le JSON est dans le bloc « text » (les blocs « thinking » sont ignorés) */
+function iaLireReponse(j) {
+  const erreur = (m, code) => Object.assign(new Error(m), { code: code || "autre" });
+  if (!j || !Array.isArray(j.content)) throw erreur("réponse vide");
+  if (j.stop_reason === "refusal") throw erreur("l'IA a refusé d'analyser cette photo");
+  if (j.stop_reason === "max_tokens") throw erreur("réponse coupée");
+  const texte = j.content.filter(b => b.type === "text").map(b => b.text).join("");
+  let a;
+  try { a = JSON.parse(texte); } catch (e) { throw erreur("réponse illisible"); }
+  return nettoyerAnalyse(a);
+}
+
+/* Ne jamais faire confiance aveuglément à la réponse : on borne tout, on jette ce qui est incohérent.
+   Idempotente : on peut la repasser sur un résultat déjà nettoyé (import d'une sauvegarde). */
 function nettoyerAnalyse(a) {
+  a = a && typeof a === "object" ? a : {};
   const borne = v => Math.min(1, Math.max(0, +v || 0));
-  const etapes = (Array.isArray(a.etapes) ? a.etapes : []).filter(e => e && TYPES[e.type]).slice(0, 5)
-    .map((e, i) => ({ numero: i + 1, ancien: +e.numero || i + 1, type: e.type, titre: String(e.titre || TYPES[e.type].aide).slice(0, 80),
-      conseil: String(e.conseil || "").slice(0, 400), quand: String(e.quand || "").slice(0, 60) }));
+  const etapes = (Array.isArray(a.etapes) ? a.etapes : []).filter(e => e && IA_TYPES_AIDE[e.type]).slice(0, 5)
+    .map((e, i) => {
+      const diametre = IA_DIAMETRES.includes(e.diametre) ? e.diametre : "";
+      const pro = e.pro === true || diametre === ">8 cm";   // grosse branche : toujours un élagueur
+      let conseil = String(e.conseil || "").slice(0, 500);
+      if (pro && !conseil.startsWith(IA_PREFIXE_PRO)) conseil = IA_PREFIXE_PRO + " " + conseil;
+      return { numero: i + 1, ancien: +e.numero || i + 1, type: e.type, titre: String(e.titre || IA_TYPES_AIDE[e.type]).slice(0, 80),
+        conseil, quand: String(e.quand || "").slice(0, 60), pro, diametre };
+    });
   const parAncien = new Map(etapes.map(e => [e.ancien, e]));
+  const point = p => Array.isArray(p) && Number.isFinite(+p[0]) && Number.isFinite(+p[1]);
   const marques = [];
   for (const m of (Array.isArray(a.marques) ? a.marques : []).slice(0, 16)) {
+    if (!m || typeof m !== "object") continue;
     const e = parAncien.get(+m.etape); if (!e) continue;
-    if (m.forme === "trait" && Array.isArray(m.points) && m.points.length >= 2)
-      marques.push({ etape: e.numero, type: e.type, forme: "trait", points: m.points.slice(0, 4).map(p => [borne(p[0]), borne(p[1])]), sure: m.sure !== false });
+    const pts = Array.isArray(m.points) ? m.points.filter(point) : [];
+    if (m.forme === "trait" && pts.length >= 2)
+      marques.push({ etape: e.numero, type: e.type, forme: "trait", points: pts.slice(0, 4).map(p => [borne(p[0]), borne(p[1])]), sure: m.sure !== false });
     else if (m.forme === "cercle" && Number.isFinite(+m.x) && Number.isFinite(+m.y))
       marques.push({ etape: e.numero, type: e.type, forme: "cercle", x: borne(m.x), y: borne(m.y), r: Math.min(0.3, Math.max(0.02, +m.r || 0.05)), sure: m.sure !== false });
   }
   etapes.forEach(e => delete e.ancien);
-  return { photoUtilisable: a.photoUtilisable !== false, raison: String(a.raison || "").slice(0, 300), resume: String(a.resume || "").slice(0, 400), etapes, marques };
+  const alertes = (Array.isArray(a.alertes) ? a.alertes : []).filter(x => x && IA_ALERTES.includes(x.type) && x.texte)
+    .slice(0, 5).map(x => ({ type: x.type, texte: String(x.texte).slice(0, 240) }));
+  // Tant que l'écran n'affiche pas « alertes » à part, elles passent en tête du résumé (sans doublon).
+  let resume = String(a.resume || "").slice(0, 1600);
+  const aAjouter = alertes.filter(x => !resume.includes(x.texte)).map(x => (x.type === "securite" ? "Sécurité : " : x.type === "maladie" ? "À surveiller : " : "Photo : ") + x.texte);
+  if (aAjouter.length) resume = aAjouter.join(" ") + (resume ? " " + resume : "");
+  return { photoUtilisable: a.photoUtilisable !== false, raison: String(a.raison || "").slice(0, 300), resume: resume.slice(0, 1600), alertes, etapes, marques };
+}
+const IA_EXPORTS = { IA_MODELE, IA_FORMAT, IA_VERSION, IA_CONSIGNES, IA_SCHEMA, IA_ENTETES, IA_TYPES_AIDE, IA_DIAMETRES, IA_ALERTES, IA_PREFIXE_PRO,
+  iaMessageContexte, iaCorpsRequete, iaLireReponse, nettoyerAnalyse };
+if (typeof window !== "undefined") window.VERGER_IA = IA_EXPORTS;   // pour la page claude.ai et la console
+/* === IA FIN === */
+/* Le contexte de l'arbre pour l'IA (partie qui dépend de l'appli) */
+function contexteIA(arbre, espece, ctx) {
+  const dec = decalageJours(ctx.altitude);
+  const ageId = AGES[arbre.age] ? arbre.age : "adulte";
+  return { espece: espece.nom, especeId: espece.id, age: AGES[ageId][0], ageId, date: jourLong(ctx.aujourdhui),
+    hauteurM: Number.isFinite(+arbre.hauteur) && +arbre.hauteur > 0 ? +arbre.hauteur : null, photo2: !!CAM.photos[1],
+    tailles: taillesApplicables(espece, arbre).map(t => {
+      const s = saison(t, ctx.aujourdhui, dec);
+      return { nom: t.nom, periode: s === "hors" ? "pas en ce moment" : s === "ideal" ? "période idéale" : "période possible", attention: t.attention };
+    }) };
+}
+/* Mode « clé personnelle » : appel direct depuis le téléphone. Pas d'outil forcé (refusé par claude-sonnet-5-5) :
+   sortie structurée output_config.format, qui garantit un JSON conforme à IA_SCHEMA. */
+async function demanderAnalyse(arbre) {
+  const cle = lireCle();
+  if (!cle) throw Object.assign(new Error("pas de clé"), { code: "cle" });
+  const espece = ESP[arbre.espece], ctx = contexte();
+  const images = [await versBase64(CAM.photos[0].blob)];
+  if (CAM.photos[1]) images.push(await versBase64(CAM.photos[1].blob));
+  let r;
+  try {
+    r = await fetch(IA_URL, { method: "POST", headers: Object.assign({
+      "content-type": "application/json", "x-api-key": cle,
+      "anthropic-dangerous-direct-browser-access": "true" }, IA_ENTETES),
+      body: JSON.stringify(iaCorpsRequete(images, contexteIA(arbre, espece, ctx))) });
+  } catch (e) { throw Object.assign(new Error("réseau"), { code: "reseau" }); }
+  if (r.status === 401 || r.status === 403) throw Object.assign(new Error("clé refusée"), { code: "cle-refusee" });
+  if (r.status === 429 || r.status === 529 || r.status >= 500) throw Object.assign(new Error("occupé " + r.status), { code: "occupe" });
+  if (!r.ok) { let t = ""; try { t = (await r.json()).error.message; } catch (e) {} throw Object.assign(new Error(t || "HTTP " + r.status), { code: "autre" }); }
+  return iaLireReponse(await r.json());
 }
 
 /* --- Dessin des marques (proposition B + pictos), à taille fixe à l'écran --- */
@@ -1518,18 +2086,23 @@ function pictoSVG(type, x, y) {
   if (type === "coupe") return `<path d="M${x - 8} ${y}L${x + 3} ${y}M${x - 1} ${y - 4.5}L${x + 3.5} ${y}L${x - 1} ${y + 4.5}M${x + 7} ${y - 7.5}L${x + 7} ${y + 7.5}" ${t}/>`;
   return `<path d="M${x - 6} ${y - 6}L${x + 6} ${y + 6}M${x + 6} ${y - 6}L${x - 6} ${y + 6}" ${t}/>`;
 }
-function badgeSVG(type, x, y) {
-  return `<circle cx="${x}" cy="${y}" r="16" fill="#fff"/><circle cx="${x}" cy="${y}" r="15" fill="${TYPES[type].couleur}" stroke="#000" stroke-width="1.5"/>` + pictoSVG(type, x, y);
+function badgeSVG(type, x, y, k) {   // pastille du type : petite sur la photo (k ≈ 0,7), contour encre
+  return `<g transform="translate(${x} ${y}) scale(${k || 1})"><circle r="17" fill="#fff"/><circle r="15" fill="${TYPES[type].couleur}" stroke="#1B2418" stroke-width="2.5"/>` + pictoSVG(type, 0, 0) + '</g>';
 }
-function couchesSVG(forme, couleur, dash) {   // liseré blanc, contour noir, puis la couleur
+let MARQUES_ANIMEES = {};
+function couchesSVG(forme, couleur, dash) {   // liseré blanc, contour encre, puis la couleur
   const d = dash ? ` stroke-dasharray="${dash}"` : "";
-  return [["#fff", 9], ["#000", 7], [couleur, 4]].map(([c, w]) => forme.replace("{s}", `stroke="${c}" stroke-width="${w}"${d} stroke-linecap="${dash ? "butt" : "round"}" stroke-linejoin="round"`)).join("");
+  return [["#fff", 9], ["#1B2418", 7], [couleur, 3.5]].map(([c, w]) => forme.replace("{s}", `stroke="${c}" stroke-width="${w}"${d} stroke-linecap="${dash ? "butt" : "round"}" stroke-linejoin="round"`)).join("");
 }
 function marquesSVG(analyse, W, H, seulement, choisie) {
   let traits = "", badges = "";
   const ordre = { haut: 0, mort: 1, gui: 2, coupe: 3 };
   const liste = analyse.resultat.marques.filter(m => !seulement || m.etape === seulement).slice().sort((a, b) => ordre[a.type] - ordre[b.type]);
+  // Les marques s'allument une à une, seulement la première fois qu'on les affiche
+  const cleAnim = analyse.id + "|" + (seulement || ""), anim = !MARQUES_ANIMEES[cleAnim]; MARQUES_ANIMEES[cleAnim] = true;
+  let rangM = 0;
   for (const m of liste) {
+    const am = anim ? ` class="marque-g" style="animation-delay:${(rangM++ * 0.09).toFixed(2)}s"` : "";
     const T = TYPES[m.type], op = choisie && m.etape !== choisie ? ' opacity="0.3"' : "";
     let g = "", bx, by;
     if (m.forme === "cercle") {
@@ -1549,17 +2122,17 @@ function marquesSVG(analyse, W, H, seulement, choisie) {
       g = couchesSVG(`<path d="${d}" fill="none" {s}/>`, T.couleur) + couchesSVG(`<path d="${tete}" fill="${T.couleur}" {s}/>`, T.couleur) + couchesSVG(`<path d="${barre}" fill="none" {s}/>`, T.couleur);
       bx = p[0][0] + (p[0][0] < W / 2 ? 14 : -14); by = p[0][1] - 22;
     }
-    bx = Math.min(Math.max(bx, 17), W - 17); by = Math.min(Math.max(by, 17), H - 17);
-    const qx = bx + 22 > W ? bx - 24 : bx + 13;   // le « ? » ne doit pas sortir de la photo
-    const doute = m.sure ? "" : `<text x="${qx}" y="${by - 9}" font-size="16" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">?</text>`;
-    traits += `<g${op}>${g}</g>`;
-    badges += `<g${op} data-act="voir-etape" data-n="${m.etape}" style="cursor:pointer"><title>Étape ${m.etape} : ${esc(T.nom)}</title><circle cx="${bx}" cy="${by}" r="24" fill="transparent"/>${badgeSVG(m.type, bx, by)}${doute}</g>`;
+    bx = Math.min(Math.max(bx, 13), W - 13); by = Math.min(Math.max(by, 13), H - 13);
+    const qx = bx + 18 > W ? bx - 18 : bx + 9;   // le « ? » ne doit pas sortir de la photo
+    const doute = m.sure ? "" : `<text class="doute" x="${qx}" y="${by - 6}" font-size="15" font-weight="700" fill="#fff" stroke="#1B2418" stroke-width="3" paint-order="stroke">?</text>`;
+    traits += `<g${op}><g${am}>${g}</g></g>`;
+    badges += `<g${op} data-act="voir-etape" data-n="${m.etape}" style="cursor:pointer"><title>Étape ${m.etape} : ${esc(T.nom)}</title><circle cx="${bx}" cy="${by}" r="22" fill="transparent"/><g${am}>${badgeSVG(m.type, bx, by, 0.7)}${doute}</g></g>`;
   }
   return traits + badges;
 }
 function pastilleType(type) {
   const T = TYPES[type];
-  return `<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">${badgeSVG(type, 17, 17)}</svg>`;
+  return `<svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">${badgeSVG(type, 18, 18)}</svg>`;
 }
 /* Dessine (ou redessine) les marques une fois la photo chargée et sa taille connue */
 async function afficherPhotoAnalyse() {
@@ -1569,8 +2142,10 @@ async function afficherPhotoAnalyse() {
   if (!img.src) {
     const blob = await photoLire(an.photos[0]);
     if (!blob) { zone.innerHTML = '<p class="carte">La photo n\'est plus sur ce téléphone. Les conseils restent lisibles ci-dessous.</p>'; return; }
-    img.src = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+    img.src = url;
     await img.decode().catch(() => {});
+    URL.revokeObjectURL(url);   // l'image est chargée : l'adresse temporaire n'est plus utile (sinon la mémoire grossit)
   }
   const W = img.clientWidth, H = img.clientHeight, svg = zone.querySelector("svg");
   svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -1620,16 +2195,16 @@ function ecranVerif() {
   if (ok) h += '<div class="carte" style="margin:0">' + verdictHTML("bon", "Lumière et netteté correctes") + '</div>';
   for (const [, t, aide] of lignes) h += '<div class="carte jour j-eviter" style="margin:0">' + verdictHTML("eviter", t) + '<br><span class="petit">' + esc(aide) + '</span></div>';
   h += '</div><p class="petit muted">Cette vérification se fait sur votre téléphone : elle ne coûte rien.</p>';
-  if (!lireCle()) h += '<div class="bandeau">Pour analyser, ajoutez d\'abord votre clé personnelle dans Réglages, partie « Analyse photo ».</div><button class="btn" data-act="aller-reglages">Ouvrir les Réglages</button>';
+  if (!lireCle()) h += '<div class="bandeau">Pour analyser, ajoutez d\'abord votre clé personnelle dans Réglages, partie « Mode avancé ».</div><button class="btn" data-act="aller-reglages">Ouvrir les Réglages</button>';
   else if (ok) h += '<button class="btn" data-act="analyser">Analyser ' + (ph[1] ? "les photos" : "la photo") + '</button>';
   else h += '<button class="btn" data-act="reprendre" data-n="' + lignes[0][3] + '">Reprendre la photo ' + lignes[0][3] + '</button><button class="btn sec" data-act="analyser">Analyser quand même</button>';
   h += '<button class="btn sec" data-act="reprendre" data-n="1">Tout recommencer</button>';
-  setTimeout(() => ph.forEach((p, i) => { const im = $("#vign-" + i); if (p && im) im.src = URL.createObjectURL(p.blob); }), 0);
+  setTimeout(() => ph.forEach((p, i) => { const im = $("#vign-" + i); if (p && im) { const url = URL.createObjectURL(p.blob); im.onload = im.onerror = () => URL.revokeObjectURL(url); im.src = url; } }), 0);
   return h;
 }
 function ecranAnalyse() {
   if (vue.erreur) {
-    const msg = { cle: "Ajoutez votre clé personnelle dans Réglages, partie « Analyse photo ».",
+    const msg = { cle: "Ajoutez votre clé personnelle dans Réglages, partie « Mode avancé ».",
       "cle-refusee": "La clé a été refusée. Vérifiez-la dans Réglages (elle commence par sk-ant-).",
       reseau: "Pas de réseau. Vos photos sont gardées : réessayez quand vous aurez du réseau.",
       occupe: "Le service est très demandé en ce moment. Réessayez dans quelques minutes." }[vue.erreur] || ("L'analyse n'a pas abouti (" + esc(vue.detail || "") + ").");
@@ -1647,13 +2222,14 @@ function ecranResultat() {
   if (!an) return '<button class="retour" data-act="retour">‹ Retour</button><p>Analyse introuvable.</p>';
   const a = etat.arbres.find(x => x.id === an.arbreId), R = an.resultat;
   let h = '<button class="retour" data-act="retour">‹ ' + esc(a ? nomArbre(a) : "Retour") + '</button><h1>Conseils pour votre arbre</h1><p class="sous">Photo du ' + esc(dateCourte(an.date)) + '</p>';
-  if (!etat.prudenceVue) h += '<div class="attention"><strong>⚠ Avant de couper</strong>L\'IA voit une photo à plat. Elle peut mal juger les distances ou oublier une branche cachée. Vérifiez chaque marque sur l\'arbre avant de couper. En cas de doute, coupez moins. Au-dessus de 2 m, ou près d\'une ligne électrique, faites appel à un professionnel.<button class="btn sec" data-act="prudence-ok" style="margin-bottom:0">J\'ai compris</button></div>';
+  // La photo d'abord : l'avertissement tient en une ligne (le détail reste écrit sous la photo)
+  if (!etat.prudenceVue) h += '<div class="prudence" role="note"><span>⚠ Vérifiez chaque marque sur l\'arbre avant de couper.</span><button class="lien" data-act="prudence-ok">J\'ai compris</button></div>';
   if (!R.photoUtilisable) {
     return h + '<div class="bandeau">' + esc(R.raison || "La photo ne permet pas de conseiller. Reprenez-la en voyant tout l'arbre.") + '</div><button class="btn" data-act="nouvelle-photo" data-a="' + an.arbreId + '">Reprendre la photo</button>';
   }
   h += '<div class="zone-photo" id="zone-photo" style="--zoom:' + (vue.zoom || 1) + ';--ratio:' + (an.ratio || 1.3) + '"><div class="photo-interne"><img alt="Photo de l\'arbre avec les marques"><svg aria-hidden="false" role="group"></svg></div></div>';
   if (!R.etapes.length) return h + '<p class="carte">Rien de particulier à couper sur cette photo. Suivez la fiche « Comment tailler » de votre arbre.</p>';
-  h += legendeTypes(an) + '<p class="petit muted" style="margin:0">L\'IA voit une photo à plat : vérifiez sur l\'arbre avant de couper. Un « ? » signale une marque à vérifier de près.</p>' +
+  h += legendeTypes(an) + '<p class="petit muted" style="margin:0">L\'IA voit une photo à plat : elle peut mal juger les distances ou oublier une branche cachée. Un « ? » signale une marque à vérifier de près. En cas de doute, coupez moins. Au-dessus de 2 m, ou près d\'une ligne électrique, faites appel à un professionnel.</p>' +
     '<div class="deux" style="margin-top:10px"><button class="btn sec" data-act="zoom-photo">' + ((vue.zoom || 1) > 1 ? "Réduire la photo" : "Agrandir la photo") + '</button><button class="btn sec" data-act="masquer-marques">' + (vue.cache ? "Afficher les marques" : "Masquer les marques") + '</button></div>';
   if (R.resume) h += '<div class="bandeau ok">' + esc(R.resume) + '</div>';
   const faites = an.faites || [];
@@ -1670,7 +2246,7 @@ function ecranResultat() {
   }
   h += '<button class="btn sec" data-act="nouvelle-photo" data-a="' + an.arbreId + '">Nouvelle photo</button>' +
     (vue.supprimer ? '<div class="carte"><p>Supprimer cette analyse et sa photo ?</p><div class="deux"><button class="btn sec" data-act="analyse-garder">Garder</button><button class="btn danger" data-act="analyse-supprimer">Supprimer</button></div></div>'
-      : '<button class="btn sec" data-act="analyse-supprimer-demande">Supprimer cette analyse</button>');
+      : '<p style="text-align:center;margin-top:20px"><button class="lien danger" data-act="analyse-supprimer-demande">Supprimer cette analyse</button></p>');
   return h;
 }
 function ecranEtapePhoto() {
@@ -1697,7 +2273,7 @@ Object.assign(ACTIONS, {
   "photo-passer": () => { arreterCamera(); CAM.photos.length = 1; aller({ nom: "verif", a: vue.a }); },
   "photo-annuler": () => { arreterCamera(); history.back(); },
   reprendre: d => { const n = +d.n; if (n === 1) CAM.photos = []; else CAM.photos.length = 1; aller({ nom: "photo", a: vue.a, etape: n }); },
-  "aller-reglages": () => aller({ nom: "reglages" }),
+  "aller-reglages": () => aller({ nom: "reglages", avance: true }),
   analyser: async () => {
     const arbreId = vue.a;
     const a = etat.arbres.find(x => x.id === arbreId);
@@ -1705,7 +2281,7 @@ Object.assign(ACTIONS, {
     try {
       const resultat = await demanderAnalyse(a);
       const id = uid(), photos = [];
-      for (let i = 0; i < CAM.photos.length; i++) if (CAM.photos[i]) { const pid = id + "-" + (i + 1); await photoGarder(pid, CAM.photos[i].blob); photos.push(pid); }
+      for (let i = 0; i < CAM.photos.length; i++) if (CAM.photos[i]) { const pid = id + "-" + (i + 1); await photoGarder(pid, await reduirePhoto(CAM.photos[i].blob)); photos.push(pid); }
       const img = CAM.photos[0];
       (etat.analyses = etat.analyses || []).push({ id, arbreId, date: isoLocal(), photos, ratio: img.h / img.w, resultat, faites: [] });
       sauver(); CAM.photos = [];
