@@ -75,6 +75,7 @@ p{margin:.5em 0}
 .grand{font:800 1.75rem/1.1 var(--font-display);margin:.15em 0 .3em;display:flex;gap:10px;align-items:flex-start}
 .grand .ico{width:32px;height:32px;margin-top:2px}
 .etiquette{font-weight:700;font-size:1rem;color:var(--muted);margin:0;letter-spacing:.06em;text-transform:uppercase}
+a.btn{text-decoration:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;width:100%;padding:10px 16px;margin:12px 0;
   border-radius:16px;border:2px solid var(--ink);background:var(--accent);color:var(--accent-fg);box-shadow:3px 3px 0 var(--ombre);
   font:700 1.1875rem var(--font-body);cursor:pointer;text-align:center;text-decoration:none;transition:transform .08s,box-shadow .08s}
@@ -305,7 +306,7 @@ body.sans-nav #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
 
 <script>
 /* ---------- 1. Constantes et réglages techniques ---------- */
-const APP_VERSION = "1.2.0";
+const APP_VERSION = "1.2.1";
 const ETAT_VERSION = 1;
 const STORE = "verger-v1", METEO_KEY = "verger-meteo";
 const CACHE_HEURES = 3;
@@ -1757,6 +1758,7 @@ document.addEventListener("click", e => {
    Pour la vente, l'appel passera par un relais (même format de réponse, autre adresse). */
 const IA_URL = "https://api.anthropic.com/v1/messages";
 const CLE_KEY = "verger-cle-ia";
+const PAGE_ANALYSE = "https://claude.ai/artifact/6jR6ZqCkysqUfMbYa4LkP2";   // page claude.ai : analyse avec l'abonnement Claude, sans clé
 const PHOTO_MAX = 1568;            // côté long envoyé à l'IA : assez pour voir, sans payer trop
 const TYPES = {
   mort:  { nom: "Bois mort", couleur: "#ffd400", aide: "Enlever le bois mort ou malade" },
@@ -2195,7 +2197,11 @@ function ecranVerif() {
   if (ok) h += '<div class="carte" style="margin:0">' + verdictHTML("bon", "Lumière et netteté correctes") + '</div>';
   for (const [, t, aide] of lignes) h += '<div class="carte jour j-eviter" style="margin:0">' + verdictHTML("eviter", t) + '<br><span class="petit">' + esc(aide) + '</span></div>';
   h += '</div><p class="petit muted">Cette vérification se fait sur votre téléphone : elle ne coûte rien.</p>';
-  if (!lireCle()) h += '<div class="bandeau">Pour analyser, ajoutez d\'abord votre clé personnelle dans Réglages, partie « Mode avancé ».</div><button class="btn" data-act="aller-reglages">Ouvrir les Réglages</button>';
+  if (!lireCle()) h += '<div class="carte" style="margin:14px 0 0"><h2 style="margin-top:0">Analyse gratuite avec votre compte Claude</h2>' +
+    '<p>1. Enregistrez ' + (ph[1] ? "les photos" : "la photo") + ' sur votre téléphone.<br>2. Ouvrez la page d\'analyse sur claude.ai et choisissez ' + (ph[1] ? "les photos" : "la photo") + '.</p>' +
+    '<button class="btn" data-act="photos-enregistrer">Enregistrer ' + (ph[1] ? "les photos" : "la photo") + '</button>' +
+    '<a class="btn sec" href="' + PAGE_ANALYSE + '" target="_blank" rel="noopener">Ouvrir la page d\'analyse ›</a>' +
+    '<p class="petit muted">Ou, pour tout faire dans l\'appli : une clé personnelle dans Réglages, « Mode avancé ».</p></div>';
   else if (ok) h += '<button class="btn" data-act="analyser">Analyser ' + (ph[1] ? "les photos" : "la photo") + '</button>';
   else h += '<button class="btn" data-act="reprendre" data-n="' + lignes[0][3] + '">Reprendre la photo ' + lignes[0][3] + '</button><button class="btn sec" data-act="analyser">Analyser quand même</button>';
   h += '<button class="btn sec" data-act="reprendre" data-n="1">Tout recommencer</button>';
@@ -2274,6 +2280,17 @@ Object.assign(ACTIONS, {
   "photo-annuler": () => { arreterCamera(); history.back(); },
   reprendre: d => { const n = +d.n; if (n === 1) CAM.photos = []; else CAM.photos.length = 1; aller({ nom: "photo", a: vue.a, etape: n }); },
   "aller-reglages": () => aller({ nom: "reglages", avance: true }),
+  "photos-enregistrer": () => {
+    const a = etat.arbres.find(x => x.id === vue.a), nom = String((a && a.nom) || "arbre").normalize("NFD").replace(/[^\w-]+/g, "-").slice(0, 30);
+    const jour = new Date().toLocaleDateString("fr-CA");
+    CAM.photos.forEach((p, i) => {
+      if (!p) return;
+      const url = URL.createObjectURL(p.blob), l = document.createElement("a");
+      l.href = url; l.download = "verger-" + nom + "-" + jour + "-" + (i ? "cote" : "face") + ".jpg";
+      document.body.append(l); setTimeout(() => { l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); }, i * 600);
+    });
+    toast("Photo enregistrée dans vos téléchargements");
+  },
   analyser: async () => {
     const arbreId = vue.a;
     const a = etat.arbres.find(x => x.id === arbreId);
