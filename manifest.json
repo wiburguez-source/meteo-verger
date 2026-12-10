@@ -1,0 +1,17 @@
+{
+  "name": "Météo du Verger",
+  "short_name": "Verger",
+  "description": "Quand tailler vos arbres fruitiers, selon la météo de chez vous. Vos arbres restent sur votre téléphone.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2ea",
+  "theme_color": "#2f5a35",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

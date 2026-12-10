@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "reglesGenerales": {
+    "pepins": {
+      "tempMinC": -3,
+      "joursSansGelAvant": 1,
+      "pluieMaxMmJour": 2,
+      "joursSecsApres": 1,
+      "ventMaxKmh": 40,
+      "tempMaxEteC": 30
+    },
+    "noyau": {
+      "tempMinC": 2,
+      "joursSansGelAvant": 3,
+      "pluieMaxMmJour": 1,
+      "joursSecsApres": 3,
+      "ventMaxKmh": 40,
+      "tempMaxEteC": 30
+    },
+    "decalageRegion": "Les mois sont donnés pour une plaine du centre-ouest (Val de Loire, moins de 200 m). Sud-Ouest et Méditerranée en plaine : 1 à 2 semaines plus tôt. Nord, Nord-Est, Est : 1 à 2 semaines plus tard. Altitude : environ 1 semaine plus tard par tranche de 300 m au-dessus de 200 m. Pour les tailles liées à un stade (récolte, boutons roses), le repère sur l'arbre passe avant le calendrier."
+  },
+  "especes": [
+    {
+      "id": "pommier",
+      "nom": "Pommier",
+      "groupe": "pepins",
+      "resume": "Arbre robuste et facile : on le taille surtout en fin d'hiver, avec un petit nettoyage en été.",
+      "outils": ["sécateur", "coupe-branches (ébrancheur)", "scie d'élagage", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation",
+          "but": "Donner à un jeune arbre une charpente solide de 3 ou 4 branches principales bien réparties.",
+          "pourQui": "jeune",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [2, 3],
+          "repere": "Feuilles tombées, bourgeons encore fermés (avant qu'ils gonflent).",
+          "meteo": {},
+          "etapes": [
+            "Choisissez 3 ou 4 branches bien réparties autour du tronc : ce seront les charpentières (branches principales).",
+            "Coupez à leur base les autres branches qui partent du tronc.",
+            "Enlevez les branches qui se croisent ou qui poussent vers le centre.",
+            "Raccourcissez chaque charpentière d'environ un tiers, juste au-dessus d'un bourgeon tourné vers l'extérieur.",
+            "Gardez la flèche (la pousse verticale du sommet) un peu plus haute que les charpentières.",
+            "Faites des coupes nettes, en biais, à 5 mm au-dessus du bourgeon."
+          ],
+          "erreurs": [
+            "Garder trop de branches principales : l'arbre devient touffu.",
+            "Couper très court : l'arbre fait du bois au lieu de se former.",
+            "Laisser deux pousses se disputer le sommet."
+          ],
+          "attention": "La forme se joue pendant les 3 ou 4 premières années : quelques coupes bien choisies valent mieux que beaucoup de petites coupes au hasard."
+        },
+        {
+          "id": "hiver",
+          "nom": "Taille d'hiver (entretien et fruits)",
+          "but": "Aérer l'arbre et garder un bon équilibre entre bois et fruits.",
+          "pourQui": "adulte",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [2, 3],
+          "repere": "Arbre sans feuilles, avant que les bourgeons gonflent. Les boutons à fleurs sont gros et ronds, les bourgeons à bois petits et pointus.",
+          "meteo": {},
+          "etapes": [
+            "Désinfectez les lames avant de commencer.",
+            "Enlevez le bois mort, cassé ou malade, et les fruits pourris restés accrochés.",
+            "Coupez à la base les gourmands (pousses verticales très vigoureuses, sans fruits).",
+            "Enlevez les branches qui se croisent ou qui vont vers le centre, pour faire entrer la lumière.",
+            "Gardez les coursonnes (petits rameaux courts qui portent les boutons à fleurs).",
+            "Raccourcissez les longues pousses de l'année à 3 ou 4 bourgeons.",
+            "Reculez de temps en temps pour regarder l'ensemble : le centre doit rester dégagé."
+          ],
+          "erreurs": [
+            "Tailler trop fort : l'arbre répond par une forêt de gourmands l'année suivante.",
+            "Couper les coursonnes, donc les fruits de l'année.",
+            "Laisser des chicots (bouts de branche) qui pourrissent.",
+            "Tailler du bois gelé : il éclate et cicatrise mal."
+          ],
+          "attention": "Ne retirez pas plus d'un quart du volume par an, et posez le sécateur quand le bois est gelé."
+        },
+        {
+          "id": "ete",
+          "nom": "Taille en vert (été)",
+          "but": "Calmer les pousses trop vigoureuses et faire entrer le soleil sur les fruits.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7, 8, 9],
+          "moisIdeaux": [7, 8],
+          "repere": "Les pousses de l'année ont fini de s'allonger et durcissent à la base.",
+          "meteo": {},
+          "etapes": [
+            "Travaillez tôt le matin, par temps sec et pas trop chaud.",
+            "Arrachez ou coupez à la base les gourmands de l'année.",
+            "Raccourcissez les autres pousses de l'année en gardant 3 ou 4 feuilles.",
+            "Enlevez les pousses qui partent vers le centre ou vers le bas.",
+            "Éclaircissez les fruits trop serrés : un ou deux par bouquet.",
+            "Ne touchez pas aux grosses branches : c'est une taille légère."
+          ],
+          "erreurs": [
+            "Tailler en pleine canicule : fruits et écorce prennent des coups de soleil.",
+            "Trop dégarnir : les fruits se retrouvent en plein soleil.",
+            "Tailler trop tôt (juin) : l'arbre relance de nouvelles pousses."
+          ],
+          "attention": "Taille légère seulement (10 à 20 % du feuillage) : elle complète la taille d'hiver mais ne la remplace pas."
+        },
+        {
+          "id": "restauration",
+          "nom": "Restauration d'un vieil arbre",
+          "but": "Redonner de la lumière et de la vigueur à un vieux pommier négligé, sans le tuer.",
+          "pourQui": "vieux",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [1, 2],
+          "repere": "Arbre sans feuilles, en dehors des périodes de gel.",
+          "meteo": { "joursSecsApres": 2 },
+          "etapes": [
+            "Prévoyez le travail sur 3 hivers : une partie seulement chaque année.",
+            "Commencez par le bois mort, cassé ou malade.",
+            "Enlevez au maximum une ou deux grosses branches mal placées par hiver.",
+            "Pour une grosse branche, coupez en 3 fois : une entaille dessous, une coupe un peu plus loin, puis la coupe finale près du bourrelet (renflement à la base de la branche).",
+            "Ouvrez le centre pour faire entrer la lumière.",
+            "L'été suivant, enlevez la plupart des gourmands qui repoussent autour des coupes, en gardant quelques-uns bien placés pour renouveler les branches."
+          ],
+          "erreurs": [
+            "Tout couper la même année : l'arbre s'épuise ou se couvre de gourmands.",
+            "Couper dans le bourrelet, au ras du tronc : la plaie ne se referme pas.",
+            "Laisser de longs chicots.",
+            "Monter seul sur une échelle avec une scie."
+          ],
+          "attention": "Jamais plus d'un quart à un tiers du bois par an. Pour les grosses branches en hauteur, faites appel à un élagueur : la sécurité passe avant tout."
+        }
+      ]
+    },
+    {
+      "id": "poirier",
+      "nom": "Poirier",
+      "groupe": "pepins",
+      "resume": "Se taille comme le pommier, en fin d'hiver, mais demande des outils toujours désinfectés à cause du feu bactérien.",
+      "outils": ["sécateur", "coupe-branches (ébrancheur)", "scie d'élagage", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation",
+          "but": "Construire une charpente équilibrée sur un arbre qui a tendance à pousser tout droit.",
+          "pourQui": "jeune",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [2, 3],
+          "repere": "Feuilles tombées, bourgeons encore fermés.",
+          "meteo": {},
+          "etapes": [
+            "Désinfectez les lames avant de commencer.",
+            "Choisissez 3 ou 4 charpentières (branches principales) bien réparties autour du tronc.",
+            "Coupez à leur base les autres branches du tronc.",
+            "Écartez les branches trop verticales avec une ficelle ou un petit bâton : elles fleuriront plus vite.",
+            "Raccourcissez chaque charpentière d'environ un tiers, au-dessus d'un bourgeon tourné vers l'extérieur.",
+            "Gardez une seule flèche (pousse du sommet), un peu plus haute que les autres branches."
+          ],
+          "erreurs": [
+            "Laisser toutes les branches monter à la verticale : l'arbre tarde à donner.",
+            "Garder trop de branches principales.",
+            "Oublier de désinfecter les outils entre deux arbres."
+          ],
+          "attention": "Le poirier pousse naturellement en colonne : écarter les branches jeunes, plutôt que les couper, le met plus vite à fruits."
+        },
+        {
+          "id": "hiver",
+          "nom": "Taille d'hiver (entretien et fruits)",
+          "but": "Aérer l'arbre, renouveler le bois et garder des boutons à fleurs bien répartis.",
+          "pourQui": "adulte",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [2, 3],
+          "repere": "Arbre sans feuilles, avant que les bourgeons gonflent.",
+          "meteo": {},
+          "etapes": [
+            "Désinfectez les lames, puis à nouveau entre chaque arbre.",
+            "Enlevez le bois mort, cassé ou malade.",
+            "Coupez les gourmands (pousses verticales vigoureuses) à leur base.",
+            "Enlevez les branches qui se croisent ou qui vont vers le centre.",
+            "Gardez les coursonnes (rameaux courts à boutons ronds) ; sur les vieilles coursonnes très ramifiées, enlevez une partie des boutons.",
+            "Raccourcissez les longues pousses de l'année à 3 ou 4 bourgeons.",
+            "Jetez les branches malades à la poubelle ou brûlez-les là où c'est autorisé (pas au compost)."
+          ],
+          "erreurs": [
+            "Tailler trop fort : beaucoup de bois, peu de poires.",
+            "Couper les coursonnes porteuses de fruits.",
+            "Tailler du bois gelé.",
+            "Garder des outils sales d'un arbre à l'autre."
+          ],
+          "attention": "Feu bactérien : si des pousses sont noircies et recourbées en crosse, coupez environ 50 cm sous la partie atteinte et désinfectez les lames après chaque coupe. En cas de doute, demandez conseil à la FREDON de votre région."
+        },
+        {
+          "id": "ete",
+          "nom": "Taille en vert (été)",
+          "but": "Limiter les pousses trop vigoureuses et éclairer les fruits.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7, 8, 9],
+          "moisIdeaux": [7, 8],
+          "repere": "Les pousses de l'année ont fini de s'allonger et durcissent à la base.",
+          "meteo": { "pluieMaxMmJour": 1, "joursSecsApres": 2 },
+          "etapes": [
+            "Choisissez un matin sec, sans orage annoncé.",
+            "Désinfectez les lames avant chaque arbre.",
+            "Enlevez les gourmands de l'année à leur base.",
+            "Raccourcissez les autres pousses de l'année à 3 ou 4 feuilles.",
+            "Éclaircissez les poires trop serrées : une ou deux par bouquet.",
+            "Restez léger : pas de grosse coupe en été."
+          ],
+          "erreurs": [
+            "Tailler par temps chaud et humide (orage) : c'est le temps préféré du feu bactérien.",
+            "Trop dégarnir et exposer les fruits au soleil.",
+            "Mettre les déchets malades au compost."
+          ],
+          "attention": "Le feu bactérien se propage par temps chaud (plus de 20 °C) et humide : en été, taillez seulement par temps sec, avec des outils désinfectés."
+        },
+        {
+          "id": "restauration",
+          "nom": "Restauration d'un vieil arbre",
+          "but": "Remettre en forme un vieux poirier négligé, sur plusieurs années.",
+          "pourQui": "vieux",
+          "moisPossibles": [11, 12, 1, 2, 3],
+          "moisIdeaux": [1, 2],
+          "repere": "Arbre sans feuilles, en dehors des périodes de gel.",
+          "meteo": { "joursSecsApres": 2 },
+          "etapes": [
+            "Prévoyez le travail sur 3 hivers.",
+            "Désinfectez les lames entre chaque grosse coupe.",
+            "Commencez par le bois mort, cassé ou malade.",
+            "Enlevez au maximum une ou deux grosses branches mal placées par hiver.",
+            "Coupez les grosses branches en 3 fois, la coupe finale près du bourrelet (renflement à la base de la branche).",
+            "L'été suivant, enlevez la plupart des gourmands qui repoussent autour des coupes."
+          ],
+          "erreurs": [
+            "Tout couper la même année.",
+            "Couper dans le bourrelet ou laisser de longs chicots.",
+            "Monter seul sur une échelle avec une scie."
+          ],
+          "attention": "Pas plus d'un quart à un tiers du bois par an. Faites appel à un élagueur pour les grosses branches en hauteur."
+        }
+      ]
+    },
+    {
+      "id": "cerisier",
+      "nom": "Cerisier",
+      "groupe": "noyau",
+      "resume": "Grand arbre qui supporte mal la taille : on intervient peu, juste après la récolte et par temps sec.",
+      "outils": ["sécateur", "coupe-branches (ébrancheur)", "scie d'élagage", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation",
+          "but": "Donner une charpente solide et garder l'arbre assez bas pour cueillir facilement.",
+          "pourQui": "jeune",
+          "moisPossibles": [3, 4, 5],
+          "moisIdeaux": [4],
+          "repere": "Au départ de la végétation, quand les bourgeons s'ouvrent et que les gelées sont finies.",
+          "meteo": {},
+          "etapes": [
+            "Attendez 3 jours secs annoncés, sans gel.",
+            "Désinfectez les lames.",
+            "Choisissez 4 ou 5 charpentières (branches principales) bien réparties et étagées sur le tronc.",
+            "Coupez à leur base les autres branches du tronc.",
+            "Si vous voulez un arbre bas, raccourcissez la flèche (pousse du sommet) dès les premières années.",
+            "Raccourcissez peu les charpentières : le cerisier n'aime pas les coupes."
+          ],
+          "erreurs": [
+            "Tailler un jeune cerisier en hiver.",
+            "Couper beaucoup de petites branches chaque année.",
+            "Laisser l'arbre monter trop haut : il deviendra impossible à cueillir."
+          ],
+          "attention": "Les plaies du cerisier s'infectent facilement : peu de coupes, par temps sec, et jamais en hiver."
+        },
+        {
+          "id": "apres-recolte",
+          "nom": "Taille d'entretien après la récolte",
+          "but": "Nettoyer l'arbre et limiter sa hauteur au moment où il cicatrise le mieux.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7, 8, 9],
+          "moisIdeaux": [7, 8],
+          "repere": "Juste après la cueillette des cerises, avant les pluies d'automne.",
+          "meteo": {},
+          "etapes": [
+            "Attendez une période de 3 jours secs annoncés.",
+            "Désinfectez les lames.",
+            "Enlevez le bois mort, cassé ou malade.",
+            "Supprimez les gourmands et les branches qui se croisent.",
+            "Si l'arbre est trop haut, coupez le sommet juste au-dessus d'une branche plus basse tournée vers l'extérieur.",
+            "Gardez les rameaux courts couverts de petits bouquets : ce sont eux qui portent les cerises.",
+            "Ne retirez pas plus d'un cinquième du feuillage."
+          ],
+          "erreurs": [
+            "Tailler en hiver : risque de maladie du plomb et de gommose (écoulement de gomme).",
+            "Tailler sous la pluie ou juste avant.",
+            "Retirer trop de bois : le cerisier s'affaiblit.",
+            "Couper les rameaux courts qui portent les fruits."
+          ],
+          "attention": "Taillez par temps sec et chaud, juste après la récolte, et arrêtez dès l'arrivée des pluies d'automne : c'est la meilleure protection contre la maladie du plomb et le chancre."
+        },
+        {
+          "id": "allegement",
+          "nom": "Allègement d'un vieil arbre",
+          "but": "Réduire un vieux cerisier trop grand ou trop dense, sans l'épuiser.",
+          "pourQui": "vieux",
+          "moisPossibles": [7, 8, 9],
+          "moisIdeaux": [8],
+          "repere": "Après la récolte, en fin d'été, par temps sec et chaud.",
+          "meteo": {},
+          "etapes": [
+            "Prévoyez le travail sur 2 ou 3 étés.",
+            "Attendez 3 jours secs annoncés et désinfectez les lames.",
+            "Commencez par le bois mort et les branches abîmées.",
+            "Enlevez au maximum une ou deux grosses branches par été.",
+            "Coupez toujours au-dessus d'une branche plus petite qui prendra le relais, jamais en laissant un moignon nu.",
+            "Coupez les grosses branches en 3 fois, la coupe finale près du bourrelet (renflement à la base de la branche)."
+          ],
+          "erreurs": [
+            "Rabattre tout l'arbre d'un coup : il peut dépérir.",
+            "Laisser des moignons sans branche de relais.",
+            "Travailler en hauteur sans sécurité."
+          ],
+          "attention": "Un vieux cerisier supporte très mal les grosses plaies : limitez-vous au strict nécessaire et appelez un élagueur pour les grosses branches en hauteur."
+        }
+      ]
+    },
+    {
+      "id": "prunier",
+      "nom": "Prunier",
+      "groupe": "noyau",
+      "resume": "Arbre facile et généreux : on le taille peu, au printemps quand il est jeune, en été ensuite, jamais en hiver humide.",
+      "outils": ["sécateur", "coupe-branches (ébrancheur)", "scie d'élagage", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation",
+          "but": "Former une charpente de 3 à 5 branches solides et bien ouvertes.",
+          "pourQui": "jeune",
+          "moisPossibles": [3, 4, 5],
+          "moisIdeaux": [4],
+          "repere": "Quand les bourgeons s'ouvrent, une fois les gelées terminées.",
+          "meteo": {},
+          "etapes": [
+            "Attendez 3 jours secs annoncés, sans gel.",
+            "Désinfectez les lames.",
+            "Choisissez 3 à 5 charpentières (branches principales) bien réparties.",
+            "Coupez à leur base les autres branches du tronc.",
+            "Raccourcissez la flèche (pousse du sommet) d'environ un tiers.",
+            "Enlevez les pousses qui partent vers le centre."
+          ],
+          "erreurs": [
+            "Tailler un jeune prunier en hiver.",
+            "Garder des branches à angle très fermé (en V serré) : elles se fendent sous le poids des fruits.",
+            "Couper trop court : l'arbre fait des gourmands."
+          ],
+          "attention": "Choisissez des branches bien ouvertes : le bois du prunier casse facilement sous le poids des fruits."
+        },
+        {
+          "id": "ete",
+          "nom": "Taille d'entretien d'été",
+          "but": "Aérer l'arbre, enlever le bois mort et éviter les branches qui cassent sous les fruits.",
+          "pourQui": "adulte",
+          "moisPossibles": [6, 7, 8, 9],
+          "moisIdeaux": [7, 8],
+          "repere": "En plein été, de préférence juste après la récolte.",
+          "meteo": {},
+          "etapes": [
+            "Attendez une période de 3 jours secs annoncés.",
+            "Désinfectez les lames.",
+            "Enlevez le bois mort, cassé ou malade.",
+            "Supprimez les gourmands et les branches qui se croisent.",
+            "Raccourcissez les branches trop longues ou trop chargées, au-dessus d'une branche plus petite.",
+            "Coupez les rejets (pousses qui sortent du sol au pied de l'arbre)."
+          ],
+          "erreurs": [
+            "Tailler en hiver : le prunier est très sensible à la maladie du plomb.",
+            "Tailler par temps humide.",
+            "Laisser des branches surchargées casser et se déchirer."
+          ],
+          "attention": "Maladie du plomb : si des feuilles prennent un reflet argenté et que le bois est brun au centre, coupez la branche bien en dessous, par temps sec, et jetez-la."
+        },
+        {
+          "id": "restauration",
+          "nom": "Restauration d'un vieil arbre",
+          "but": "Remettre de l'ordre dans un vieux prunier négligé, sur plusieurs étés.",
+          "pourQui": "vieux",
+          "moisPossibles": [6, 7, 8],
+          "moisIdeaux": [7],
+          "repere": "En plein été, par temps sec et chaud.",
+          "meteo": {},
+          "etapes": [
+            "Prévoyez le travail sur 2 ou 3 étés.",
+            "Attendez 3 jours secs annoncés et désinfectez les lames.",
+            "Commencez par le bois mort et les branches cassées.",
+            "Enlevez au maximum une ou deux grosses branches par été.",
+            "Coupez au-dessus d'une branche plus petite qui prendra le relais.",
+            "Coupez les grosses branches en 3 fois, la coupe finale près du bourrelet (renflement à la base de la branche)."
+          ],
+          "erreurs": [
+            "Tout couper la même année.",
+            "Faire de grosses coupes en hiver.",
+            "Laisser des chicots."
+          ],
+          "attention": "Les grosses plaies sont la porte d'entrée de la maladie du plomb : peu de coupes, en été seulement."
+        }
+      ]
+    },
+    {
+      "id": "pecher",
+      "nom": "Pêcher",
+      "groupe": "noyau",
+      "resume": "Il ne donne des fruits que sur les pousses de l'an dernier : il faut le tailler chaque année, sinon il se dégarnit vite.",
+      "outils": ["sécateur", "coupe-branches (ébrancheur)", "scie d'élagage", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation (en gobelet)",
+          "but": "Former un arbre bas au centre ouvert, en forme de gobelet, pour que le soleil entre partout.",
+          "pourQui": "jeune",
+          "moisPossibles": [2, 3, 4],
+          "moisIdeaux": [3],
+          "repere": "Quand les bourgeons gonflent et que les premiers boutons roses apparaissent.",
+          "meteo": {},
+          "etapes": [
+            "À la plantation, coupez le tronc à 50 à 70 cm du sol.",
+            "L'année suivante, gardez 3 ou 4 branches bien réparties en couronne : ce sont les charpentières.",
+            "Coupez la pousse centrale pour ouvrir le cœur de l'arbre.",
+            "Raccourcissez chaque charpentière d'environ un tiers, au-dessus d'un bourgeon tourné vers l'extérieur.",
+            "Enlevez les pousses qui partent vers le centre.",
+            "Taillez par temps sec, sans gel annoncé les jours suivants."
+          ],
+          "erreurs": [
+            "Garder un axe central : le centre de l'arbre devient sombre et improductif.",
+            "Tailler en automne ou en début d'hiver.",
+            "Laisser l'arbre monter trop haut."
+          ],
+          "attention": "Le pêcher a besoin de lumière au centre : la forme en gobelet est la plus simple et la plus sûre pour un amateur."
+        },
+        {
+          "id": "fructification",
+          "nom": "Taille de fructification (printemps)",
+          "but": "Garder chaque année assez de jeunes rameaux pour avoir des pêches, et renouveler le bois.",
+          "pourQui": "adulte",
+          "moisPossibles": [2, 3, 4],
+          "moisIdeaux": [3],
+          "repere": "Juste avant ou pendant la floraison, quand les boutons roses sont visibles et que les fortes gelées sont passées.",
+          "meteo": {},
+          "etapes": [
+            "Attendez que les boutons à fleurs soient visibles : on voit mieux quoi garder.",
+            "Enlevez le bois mort et les rameaux avec des taches brunes creusées autour d'un bourgeon (chancre).",
+            "Coupez les rameaux qui ont déjà porté des pêches l'an dernier, au-dessus d'une jeune pousse placée près de leur base.",
+            "Gardez les rameaux de l'an dernier bien garnis de fleurs, et raccourcissez-les en gardant 4 à 6 groupes de fleurs.",
+            "Supprimez une partie des rameaux très fins en surnombre.",
+            "Gardez le centre ouvert, en gobelet.",
+            "Taillez par temps sec, sans gel annoncé les jours suivants."
+          ],
+          "erreurs": [
+            "Tailler en automne ou en hiver : chancre et gomme.",
+            "Ne pas tailler pendant plusieurs années : les fruits partent au bout des branches et l'arbre se dégarnit.",
+            "Couper les rameaux de l'an dernier, qui portent les fleurs.",
+            "Confondre bourgeon à bois (pointu) et bouton à fleur (rond)."
+          ],
+          "attention": "Chaque année, remplacez les rameaux qui ont produit par des jeunes pousses proches du centre : c'est la clé du pêcher."
+        },
+        {
+          "id": "ete",
+          "nom": "Taille en vert et éclaircissage (été)",
+          "but": "Enlever les pousses inutiles et réduire le nombre de fruits pour avoir de belles pêches.",
+          "pourQui": "adulte",
+          "moisPossibles": [5, 6, 7, 8],
+          "moisIdeaux": [6],
+          "repere": "Quand les jeunes pousses mesurent 20 à 30 cm et que les petits fruits ont la taille d'une noisette.",
+          "meteo": {},
+          "etapes": [
+            "Travaillez tôt le matin, par temps sec.",
+            "Enlevez les pousses mal placées (vers le centre, en double au même endroit).",
+            "Supprimez les gourmands (pousses verticales très vigoureuses).",
+            "Éclaircissez les fruits : gardez une pêche tous les 10 à 15 cm de rameau.",
+            "Après la récolte, coupez les rameaux qui ont porté des fruits, au-dessus d'une jeune pousse."
+          ],
+          "erreurs": [
+            "Garder tous les fruits : petites pêches et branches qui cassent.",
+            "Tailler en pleine canicule.",
+            "Couper les jeunes pousses qui porteront les fruits de l'an prochain."
+          ],
+          "attention": "L'éclaircissage paraît dur à faire mais il donne des fruits plus gros et évite que l'arbre s'épuise."
+        }
+      ]
+    },
+    {
+      "id": "figuier",
+      "nom": "Figuier",
+      "groupe": "autre",
+      "resume": "Arbre du Sud qui pousse vite et supporte bien la taille : on taille à la sortie de l'hiver, une fois les grands froids passés, avec des gants.",
+      "outils": ["sécateur", "scie d'élagage", "gants et manches longues (sève irritante)", "alcool à 70° pour désinfecter les lames"],
+      "tailles": [
+        {
+          "id": "formation",
+          "nom": "Taille de formation",
+          "but": "Obtenir un arbre bas et ouvert, sur un tronc court ou en cépée (plusieurs troncs).",
+          "pourQui": "jeune",
+          "moisPossibles": [2, 3, 4],
+          "moisIdeaux": [3],
+          "repere": "Fin de l'hiver, quand les grands froids sont passés et qu'on voit le bois gelé (sec et cassant).",
+          "meteo": { "tempMinC": 0, "joursSansGelAvant": 7, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
+          "etapes": [
+            "Mettez des gants et des manches longues : la sève blanche irrite la peau.",
+            "Enlevez le bois gelé : coupez jusqu'à retrouver du bois vert sous l'écorce.",
+            "Gardez 3 ou 4 branches bien réparties, ou plusieurs tiges partant du sol si vous voulez une cépée.",
+            "Coupez à leur base les autres branches.",
+            "Raccourcissez légèrement les branches gardées pour les faire se ramifier.",
+            "Gardez le centre ouvert."
+          ],
+          "erreurs": [
+            "Tailler en plein hiver : un gel après la taille abîme les pousses.",
+            "Travailler sans gants.",
+            "Laisser l'arbre monter trop haut."
+          ],
+          "attention": "Dans les régions froides, attendez que les fortes gelées soient passées : un jeune figuier gelé repart souvent du pied."
+        },
+        {
+          "id": "fin-hiver",
+          "nom": "Taille d'entretien de fin d'hiver",
+          "but": "Aérer l'arbre, enlever le bois gelé ou mort, et limiter sa taille.",
+          "pourQui": "adulte",
+          "moisPossibles": [2, 3, 4],
+          "moisIdeaux": [3],
+          "repere": "Fin de l'hiver, avant le départ des feuilles, une fois les grands froids passés.",
+          "meteo": { "tempMinC": 0, "joursSansGelAvant": 7, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
+          "etapes": [
+            "Mettez des gants et des manches longues.",
+            "Enlevez le bois mort ou gelé, et les branches cassées.",
+            "Supprimez les branches qui se croisent ou qui poussent vers le centre.",
+            "Coupez les rejets au pied, sauf si vous voulez garder une cépée.",
+            "Si l'arbre est trop grand, coupez une ou deux grosses branches à leur base plutôt que de raccourcir toutes les pointes.",
+            "Ne raccourcissez pas tous les rameaux : les petites figues du bout des rameaux donnent la récolte d'été (figues-fleurs)."
+          ],
+          "erreurs": [
+            "Couper le bout de tous les rameaux : on perd la récolte d'été.",
+            "Tailler juste avant une vague de froid.",
+            "Travailler sans protection : brûlures de la peau au soleil."
+          ],
+          "attention": "La sève du figuier irrite la peau, surtout au soleil : gants, manches longues, et lavez-vous les mains après la taille."
+        },
+        {
+          "id": "pincement",
+          "nom": "Pincement d'été",
+          "but": "Faire ramifier l'arbre et favoriser la récolte d'automne.",
+          "pourQui": "adulte",
+          "moisPossibles": [5, 6, 7],
+          "moisIdeaux": [6],
+          "repere": "Quand les pousses de l'année portent 5 ou 6 feuilles.",
+          "meteo": { "tempMinC": 0, "joursSansGelAvant": 0, "pluieMaxMmJour": 2, "joursSecsApres": 1, "ventMaxKmh": 40, "tempMaxEteC": 30 },
+          "etapes": [
+            "Mettez des gants.",
+            "Pincez avec les doigts (ou coupez au sécateur) le bout des pousses vigoureuses, au-dessus de la 5e ou 6e feuille.",
+            "Enlevez les pousses qui encombrent le centre.",
+            "Coupez les rejets au pied.",
+            "Travaillez tôt le matin, par temps sec."
+          ],
+          "erreurs": [
+            "Pincer toutes les pousses, même les faibles.",
+            "Travailler en pleine chaleur avec la sève sur la peau.",
+            "Faire de grosses coupes en été."
+          ],
+          "attention": "Le pincement est un geste léger : il ne remplace pas la taille de fin d'hiver."
+        }
+      ]
+    }
+  ]
+}
