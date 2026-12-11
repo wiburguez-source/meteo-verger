@@ -1,7 +1,7 @@
 // Garde l'appli sur le téléphone pour qu'elle s'ouvre même sans réseau (fiches de taille comprises).
 // La météo et la recherche de commune viennent toujours d'Internet.
 // À CHAQUE PUBLICATION : changer le nom du cache, sinon index.html et especes.json peuvent se mélanger.
-const CACHE = "verger-v1-2-1";
+const CACHE = "verger-v1-2-2";
 const SHELL = ["./", "./index.html", "./especes.json", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
   "./fonts/atkinson-hyperlegible-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-latin-700-normal.woff2", "./fonts/bricolage-grotesque-latin-800-normal.woff2"];
 
